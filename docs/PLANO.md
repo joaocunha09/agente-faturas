@@ -149,7 +149,7 @@ Ficheiros: `config/iva.yaml`, `nucleo/iva.py`. Tabela em `docs/REGRAS_AT.md`, se
 
 **Pronto quando:** testes: PT-AC normal em 2019-12-31 = 18; PT-AC normal em 2026-11-23 = 16; PT-MA reduzida em 2024-09-30 = 5 e em 2024-10-01 = 4; PT intermédia em 2026 = 13; espaço desconhecido dá erro.
 
-### [ ] S1.7 Validações (alertas) [Obrigatório] (~1,5 h)
+### [x] S1.7 Validações (alertas) [Obrigatório] (~1,5 h)
 Ficheiro: `nucleo/validacoes.py`. Funções puras: recebem `DadosFatura` e contexto e devolvem `list[Alerta]`.
 - `NIF_EMITENTE_INVALIDO`: dígito de controlo falha.
 - `NIF_ADQUIRENTE_DIFERENTE`: NIF do adquirente diferente do NIF em `config/empresa.yaml`.
@@ -197,7 +197,7 @@ Casos especiais distribuídos por essas 40:
 
 **Saídas:**
 - `eval/faturas/NNN_<categoria>.pdf|jpg`
-- `eval/gabarito.jsonl`, uma linha por ficheiro: `ficheiro`, `categoria`, `tipo_documento`, `nif_emitente`, `fornecedor_nome`, `nif_adquirente`, `numero_documento`, `data_documento`, `atcud`, `linhas_iva` (lista, incluindo a base isenta como escalão `isenta`), `total_impostos`, `total`, `centro_custo`, `duplicado_de` (ficheiro ou `null`), `alertas_esperados` (lista de códigos).
+- `eval/gabarito.jsonl`, uma linha por ficheiro: `ficheiro`, `categoria`, `tipo_documento`, `nif_emitente`, `fornecedor_nome`, `nif_adquirente`, `numero_documento`, `data_documento`, `atcud`, `linhas_iva` (lista, incluindo a base isenta como escalão `isenta`), `total_impostos`, `total`, `centro_custo`, `duplicado_de` (ficheiro ou `null`), `alertas_esperados` (lista de códigos, que pode repetir códigos: um alerta por problema, D-021).
 
 **Pronto quando:** correr o gerador duas vezes com `--seed 42` dá ficheiros idênticos (comparar SHA-256 num teste); um teste lê o QR de cada `pdf_qr` com `interpretar_qr` e confirma os valores do gabarito; correr as validações da S1.7 sobre os dados do gabarito gera, em cada fatura, exatamente os alertas de `alertas_esperados` que dependem só da própria fatura (os de duplicados e de fornecedor novo só são testados na S2).
 
@@ -424,6 +424,7 @@ A exportação existe: "Obter dados para Excel" em Adquirente > Consultar Fatura
   - Remove 1 fatura (fornecedor que não comunicou) e acrescenta 2 que não estão em `eval/faturas` (faturas que nunca chegaram ao escritório).
 - Cruzamento: guarda a importação (`efatura_importacoes`, `efatura_registos`) e cruza por `(nif_emitente, atcud)` e, se faltar, por `(nif_emitente, numero_documento)`.
 - Resultado: faturas `encontrada`, `divergente` (total diferente) e `em_falta` (alerta `EM_FALTA_NO_EFATURA`); lista de registos do e-Fatura sem fatura no sistema.
+- Se o CSV trouxer a situação do documento, assinalar as faturas anuladas no e-Fatura. O campo `E` do QR não serve para isso (D-024).
 - Página `/efatura`: carregar o CSV e ver o relatório.
 - Registar em `DECISOES.md` (próximo número livre): o CSV é exportado e carregado pela funcionária; o sistema não entra no portal com a senha da empresa, ao contrário de alguns programas de contabilidade. Menos automático, mas sem guardar credenciais da AT.
 

@@ -145,3 +145,46 @@ Contexto: o `REGRAS_AT.md` não tem fonte para a data de início das taxas anter
 Opções: A) começar em 2019-12-31 e dar erro (`SemTaxaIVA`) antes disso; B) procurar agora as datas reais.
 Escolha: A.
 Porquê: com A, uma data errada é impossível: antes de 2019-12-31 o sistema diz que não sabe, em vez de dar uma taxa que pode estar errada. B só ajudaria faturas anteriores a 2020, que este projeto não tem, e uma fonte fraca poria no YAML uma data errada com ar de verificada. A S1.7 tem de tratar o `SemTaxaIVA` com um aviso, para que o IVA dessas faturas não passe sem verificação. Se aparecerem fontes oficiais para as datas, muda-se o `desde`.
+
+
+## D-019: a data de hoje é um argumento das validações
+Data: 2026-12-02
+Contexto: o alerta `DATA_FUTURA` compara a data da fatura com a data de hoje.
+Opções: A) `date.today()` dentro das validações; B) guardar a data no `Contexto`; C) `validar(dados, contexto, hoje)`, e o pipeline passa `date.today()`.
+Escolha: C.
+Porquê: com A, o núcleo deixa de ser puro (lê o relógio) e os testes dependem do dia em que correm. Com B, a API carrega o contexto uma vez e corre durante dias, e a data ficaria desatualizada. C é a mesma ideia do `rng` injetado no gerador de NIF (S1.4): o que muda de fora entra como argumento.
+
+## D-020: a severidade de um alerta é definida pelo código
+Data: 2026-12-02
+Contexto: cada código de alerta tem uma severidade na tabela do `CLAUDE.md`. Os alertas são criados em vários módulos (validações, duplicados, fornecedores, e-Fatura).
+Opções: A) quem cria o alerta escolhe a severidade; B) uma tabela única `SEVERIDADE` em `modelos.py`, `Alerta.novo(codigo, mensagem)` e um `Alerta` que recusa uma severidade diferente da do código.
+Escolha: B.
+Porquê: com A, um `DUPLICADO` criado como `aviso` deixaria de bloquear a conferência sem ninguém dar por isso. Com B, a severidade está num só sítio, e um teste compara essa tabela com a do `CLAUDE.md`, escrita à mão.
+
+## D-021: um alerta por problema
+Data: 2026-12-02
+Contexto: uma fatura pode ter o mesmo problema várias vezes (duas linhas de IVA erradas; as duas somas erradas).
+Opções: A) um alerta por código, com tudo numa só mensagem; B) um alerta por problema, cada um com a sua mensagem, por uma ordem fixa.
+Escolha: B.
+Porquê: cada mensagem diz exatamente onde está o problema e qual era o valor esperado ("PT-AC normal: IVA 16.50, esperado 16.00"), o que é mais fácil de ler e de conferir. Consequência: os `alertas_esperados` do gabarito (S1.8) podem repetir códigos.
+
+## D-022: `IVA_NAO_VERIFICADO` quando não há taxa
+Data: 2026-12-02
+Contexto: a `TabelaIVA` dá `SemTaxaIVA` para espaços fiscais de outros países e para datas anteriores ao primeiro período (D-018). Também não se sabe a taxa de uma fatura sem data.
+Opções: A) um código novo, `IVA_NAO_VERIFICADO` (aviso); B) reutilizar `IVA_NAO_BATE`; C) não gerar alerta.
+Escolha: A.
+Porquê: B seria falso, porque o IVA pode estar certo: só não foi verificado, e a funcionária ia procurar um erro que talvez não exista. C deixaria o IVA passar sem verificação e sem ninguém saber, que é o que a D-018 quer evitar. O custo de A é mudar o enum e a tabela do `CLAUDE.md`, que é o que a D-012 pede quando aparece um código novo.
+
+## D-023: campos em falta não geram alertas, com três exceções
+Data: 2026-12-02
+Contexto: uma fatura lida pelo LLM pode vir com campos vazios, que o ecrã de conferência mostra em branco.
+Opções: A) cada regra só corre se tiver os dados de que precisa; B) cada regra trata um campo em falta como uma falha.
+Escolha: A, com três exceções, em que a falta é o próprio problema: sem NIF do adquirente, `NIF_ADQUIRENTE_DIFERENTE` (bloqueante: sem ele não se prova que a fatura é da empresa, art. 19.º do CIVA); sem ATCUD, `ATCUD_FORMATO` (obrigatório em todas as faturas); linhas de IVA sem data, `IVA_NAO_VERIFICADO`.
+Porquê: com B, uma fatura só com a data por ler teria também `DATA_FUTURA` e outros alertas sem sentido, e a lista enchia-se de ruído. As exceções são os campos cuja falta tem consequências fiscais.
+
+## D-024: o campo `E` do QR não gera alerta
+Data: 2026-12-02
+Contexto: o campo `E` do QR é o estado do documento (`A` = anulado). Hoje fica só no `qr_bruto` (S1.5).
+Opções: A) não gerar alerta; B) um campo `estado_documento` em `DadosFatura` e um alerta `DOCUMENTO_ANULADO`.
+Escolha: A.
+Porquê: o QR é impresso quando a fatura é emitida, por isso traz quase sempre `E:N`. Uma fatura anulada depois continua com o QR antigo. B custa um campo e um código para um caso raro e não apanha o caso que importa, a anulação depois da emissão. Esse caso fica para o cruzamento com o e-Fatura (S4.3), se o CSV trouxer a situação do documento.

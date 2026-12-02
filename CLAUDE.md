@@ -64,6 +64,7 @@ por_conferir → descartada (duplicado ou documento inválido, com motivo)
 | `NIF_EMITENTE_INVALIDO` | aviso |
 | `SOMA_NAO_BATE` | aviso |
 | `IVA_NAO_BATE` | aviso |
+| `IVA_NAO_VERIFICADO` (sem taxa para o espaço fiscal ou a data) | aviso |
 | `DATA_FUTURA` | aviso |
 | `ATCUD_FORMATO` | aviso |
 | `TIPO_NAO_SUPORTADO` (NC, ND, outros) | aviso |
