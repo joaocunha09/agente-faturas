@@ -7,6 +7,7 @@ import pytest
 from pydantic import ValidationError
 
 from agente_faturas.nucleo.modelos import (
+    SEVERIDADE,
     Alerta,
     CodigoAlerta,
     DadosFatura,
@@ -138,6 +139,48 @@ def test_alerta_valido():
     alerta = Alerta(codigo="DUPLICADO", severidade="bloqueante", mensagem="Já existe")
     assert alerta.codigo is CodigoAlerta.DUPLICADO
     assert alerta.severidade is Severidade.BLOQUEANTE
+
+
+def test_severidades_sao_as_do_claude_md():
+    # A tabela de alertas do CLAUDE.md, copiada à mão: se um lado mudar, o teste obriga
+    # a mudar o outro
+    assert {codigo.value: severidade.value for codigo, severidade in SEVERIDADE.items()} == {
+        "DUPLICADO": "bloqueante",
+        "NIF_ADQUIRENTE_DIFERENTE": "bloqueante",
+        "POSSIVEL_DUPLICADO": "aviso",
+        "NIF_EMITENTE_INVALIDO": "aviso",
+        "SOMA_NAO_BATE": "aviso",
+        "IVA_NAO_BATE": "aviso",
+        "IVA_NAO_VERIFICADO": "aviso",
+        "DATA_FUTURA": "aviso",
+        "ATCUD_FORMATO": "aviso",
+        "TIPO_NAO_SUPORTADO": "aviso",
+        "FORNECEDOR_NOVO": "info",
+        "FATURA_RECIBO": "info",
+        "EM_FALTA_NO_EFATURA": "info",
+        "VALOR_ANORMAL": "info",
+    }
+
+
+def test_todos_os_codigos_tem_severidade():
+    assert set(SEVERIDADE) == set(CodigoAlerta)
+
+
+def test_alerta_novo_usa_a_severidade_do_codigo():
+    alerta = Alerta.novo(CodigoAlerta.FATURA_RECIBO, "Já foi paga")
+    assert alerta.severidade is Severidade.INFO
+
+
+def test_alerta_com_severidade_errada_e_rejeitado():
+    # Um DUPLICADO como aviso deixaria de bloquear a conferência
+    with pytest.raises(ValidationError, match="severidade"):
+        Alerta(codigo="DUPLICADO", severidade="aviso", mensagem="...")
+
+
+def test_severidade_nao_se_muda_depois():
+    alerta = Alerta.novo(CodigoAlerta.DUPLICADO, "Já existe")
+    with pytest.raises(ValidationError):
+        alerta.severidade = Severidade.INFO
 
 
 def test_estados_sao_os_do_claude_md():

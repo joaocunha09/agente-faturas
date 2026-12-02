@@ -65,6 +65,7 @@ class CodigoAlerta(StrEnum):
     NIF_EMITENTE_INVALIDO = "NIF_EMITENTE_INVALIDO"
     SOMA_NAO_BATE = "SOMA_NAO_BATE"
     IVA_NAO_BATE = "IVA_NAO_BATE"
+    IVA_NAO_VERIFICADO = "IVA_NAO_VERIFICADO"
     DATA_FUTURA = "DATA_FUTURA"
     ATCUD_FORMATO = "ATCUD_FORMATO"
     TIPO_NAO_SUPORTADO = "TIPO_NAO_SUPORTADO"
@@ -72,6 +73,25 @@ class CodigoAlerta(StrEnum):
     FATURA_RECIBO = "FATURA_RECIBO"
     EM_FALTA_NO_EFATURA = "EM_FALTA_NO_EFATURA"
     VALOR_ANORMAL = "VALOR_ANORMAL"
+
+
+# A severidade de cada código, igual à tabela do CLAUDE.md. Cada código tem uma só (D-020).
+SEVERIDADE: dict[CodigoAlerta, Severidade] = {
+    CodigoAlerta.DUPLICADO: Severidade.BLOQUEANTE,
+    CodigoAlerta.NIF_ADQUIRENTE_DIFERENTE: Severidade.BLOQUEANTE,
+    CodigoAlerta.POSSIVEL_DUPLICADO: Severidade.AVISO,
+    CodigoAlerta.NIF_EMITENTE_INVALIDO: Severidade.AVISO,
+    CodigoAlerta.SOMA_NAO_BATE: Severidade.AVISO,
+    CodigoAlerta.IVA_NAO_BATE: Severidade.AVISO,
+    CodigoAlerta.IVA_NAO_VERIFICADO: Severidade.AVISO,
+    CodigoAlerta.DATA_FUTURA: Severidade.AVISO,
+    CodigoAlerta.ATCUD_FORMATO: Severidade.AVISO,
+    CodigoAlerta.TIPO_NAO_SUPORTADO: Severidade.AVISO,
+    CodigoAlerta.FORNECEDOR_NOVO: Severidade.INFO,
+    CodigoAlerta.FATURA_RECIBO: Severidade.INFO,
+    CodigoAlerta.EM_FALTA_NO_EFATURA: Severidade.INFO,
+    CodigoAlerta.VALOR_ANORMAL: Severidade.INFO,
+}
 
 
 class EstadoFatura(StrEnum):
@@ -173,11 +193,26 @@ class DadosFatura(Modelo):
 
 
 class Alerta(Modelo):
-    """Um problema detetado numa fatura. Os alertas não são estados (D-003)."""
+    """Um problema detetado numa fatura. Os alertas não são estados (D-003).
+
+    A severidade é sempre a do código (SEVERIDADE). Criar com Alerta.novo(codigo, mensagem).
+    """
 
     codigo: CodigoAlerta
     severidade: Severidade
     mensagem: str
+
+    @classmethod
+    def novo(cls, codigo: CodigoAlerta, mensagem: str) -> Self:
+        """Um alerta com a severidade do seu código."""
+        return cls(codigo=codigo, severidade=SEVERIDADE[codigo], mensagem=mensagem)
+
+    @model_validator(mode="after")
+    def _severidade_do_codigo(self) -> Self:
+        esperada = SEVERIDADE[self.codigo]
+        if self.severidade is not esperada:
+            raise ValueError(f"{self.codigo} tem severidade {esperada}, não {self.severidade}")
+        return self
 
 
 class RegistoChamadaLLM(Modelo):
