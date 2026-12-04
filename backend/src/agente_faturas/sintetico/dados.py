@@ -278,9 +278,8 @@ class FaturaSintetica(Modelo):
                 espaco_fiscal=espaco,
                 escalao=escalao,
                 taxa=grupos[(espaco, escalao)][0].taxa,
-                base=sum(
-                    (p.base for p in grupos[(espaco, escalao)]), ZERO
-                ),  # zero decimal para evitar erros de arredondamento
+                # ZERO como valor inicial: a soma dá sempre um Decimal, mesmo sem produtos
+                base=sum((p.base for p in grupos[(espaco, escalao)]), ZERO),
                 iva=sum((p.iva for p in grupos[(espaco, escalao)]), ZERO),
             )
             for espaco, escalao in ordem
