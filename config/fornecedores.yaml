@@ -1,0 +1,35 @@
+# Fornecedores conhecidos: NIF → nome e centro de custo habitual (CLAUDE.md, Configuração).
+# Nomes inventados. Os NIF foram gerados com gerar_nif_valido("5", random.Random(2026)):
+# têm o dígito de controlo certo, mas não são destas empresas, que não existem.
+# Os NIF ficam entre aspas: sem elas, o YAML lia-os como números inteiros.
+
+"598698795":
+  nome: Mercearia Grossista Lagoa Fictícia, Lda.
+  centro_custo: restauracao
+"573091145":
+  nome: Bebidas do Atlântico Imaginário, S.A.
+  centro_custo: restauracao
+"517075369":
+  nome: Lavandaria Industrial Exemplo, Lda.
+  centro_custo: lavandaria
+"545568153":
+  nome: Limpezas Brilho Inventado, Lda.
+  centro_custo: quartos
+"518844722":
+  nome: Eletro Reparações Faísca Fictícia, Lda.
+  centro_custo: manutencao
+"594055768":
+  nome: Jardins do Monte Imaginário, Unipessoal Lda.
+  centro_custo: manutencao
+"516987160":
+  nome: Energia Insular Exemplo, S.A.
+  centro_custo: administrativo
+"589768468":
+  nome: Telecomunicações Ilha Teste, S.A.
+  centro_custo: administrativo
+"597880930":
+  nome: Têxteis e Amenities Maré Fictícia, Lda.
+  centro_custo: quartos
+"520819675":
+  nome: Spa Natura Imaginária, Lda.
+  centro_custo: spa
