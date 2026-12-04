@@ -188,3 +188,46 @@ Contexto: o campo `E` do QR é o estado do documento (`A` = anulado). Hoje fica 
 Opções: A) não gerar alerta; B) um campo `estado_documento` em `DadosFatura` e um alerta `DOCUMENTO_ANULADO`.
 Escolha: A.
 Porquê: o QR é impresso quando a fatura é emitida, por isso traz quase sempre `E:N`. Uma fatura anulada depois continua com o QR antigo. B custa um campo e um código para um caso raro e não apanha o caso que importa, a anulação depois da emissão. Esse caso fica para o cruzamento com o e-Fatura (S4.3), se o CSV trouxer a situação do documento.
+
+
+## D-025: o gerador de faturas fica num módulo do pacote
+Data: 2026-12-03
+Contexto: o plano previa `scripts/gerar_faturas.py`, e os testes têm de importar o gerador.
+Opções: A) tudo no script; B) o código em `agente_faturas/sintetico/`, e o script só lê os argumentos e chama o módulo.
+Escolha: B.
+Porquê: `scripts/` não é um pacote, e importá-lo nos testes obrigaria a mexer no `sys.path`. Fica fora de `nucleo/` porque não faz parte do processamento das faturas: é uma ferramenta de avaliação e escreve ficheiros.
+
+## D-026: os alertas esperados vêm do roteiro do gerador
+Data: 2026-12-03
+Contexto: cada documento gerado tem uma lista de `alertas_esperados` no gabarito.
+Opções: A) calcular a lista chamando `validar()`; B) escrevê-la a partir da intenção de cada caso (`ROTEIRO`): um NIF de adquirente errado dá `NIF_ADQUIRENTE_DIFERENTE`, uma NC dá `TIPO_NAO_SUPORTADO`, e assim por diante.
+Escolha: B.
+Porquê: com A, o teste "as validações dão os alertas esperados" seria circular e passaria sempre, mesmo com um erro no gerador ou nas validações. Com B, o gerador e as validações verificam-se um ao outro.
+
+## D-027: os documentos gerados e o gabarito entram no repositório
+Data: 2026-12-03
+Contexto: o gerador é reprodutível (`--seed 42`), por isso os ficheiros podiam ser gerados de novo sempre que fossem precisos.
+Opções: A) ignorá-los no Git e gerá-los quando forem precisos; B) fazer commit de `eval/faturas/` e de `eval/gabarito.jsonl`.
+Escolha: B.
+Porquê: o conjunto de avaliação fica congelado. Uma versão nova do reportlab, do Pillow ou do OpenCV pode mudar os bytes dos ficheiros, e a avaliação deixaria de comparar com os mesmos documentos. Também ficam visíveis no GitHub para quem visita o portefólio. O custo são alguns MB de ficheiros falsos no repositório.
+
+## D-028: o formato da configuração do hotel
+Data: 2026-12-03
+Contexto: `config/fornecedores.yaml` tem os 10 fornecedores conhecidos, e o gerador precisa de produtos para cada um.
+Opções: A) uma lista de fornecedores com um campo `nif`, e os produtos de cada um no YAML; B) um dicionário indexado pelo NIF (entre aspas), como diz o `CLAUDE.md`, e os produtos num catálogo por centro de custo dentro do gerador.
+Escolha: B.
+Porquê: a procura do fornecedor pelo NIF (S2.3) passa a ser direta, e o ficheiro fica igual ao que a empresa real terá na fase 2, sem campos que só servem o gerador. Um NIF sem aspas seria lido como número e é recusado (há um teste). Limitação: o PyYAML aceita uma chave repetida sem avisar e fica com a última; com 10 fornecedores escritos à mão, o risco é pequeno. Os NIF foram gerados uma vez, com uma semente fixa, e ficam escritos no YAML.
+
+## D-029: QR vetorial do reportlab e PDF invariante
+Data: 2026-12-03
+Contexto: os PDF precisam de um QR conforme a AT (correção de erros M, pelo menos 30 mm) e têm de ter os mesmos bytes em cada geração.
+Opções: A) gerar uma imagem PNG com a biblioteca `qrcode` e colá-la no PDF; B) o widget de QR do reportlab, desenhado em vetor.
+Escolha: B, com o `Canvas(invariant=True)`.
+Porquê: é um passo a menos, e o QR fica nítido a qualquer escala. Um teste lê cada QR com o zxing e confirma o nível M e os 30 mm. O `invariant=True` tira do PDF a data de criação e o identificador aleatório, sem os quais o SHA-256 mudava em cada geração. A dependência `qrcode` deixa de ser usada: decidir na revisão do sprint.
+
+## D-030: o IVA das faturas sintéticas é arredondado por linha de produto
+Data: 2026-12-03
+Contexto: o IVA de um grupo (espaço fiscal + escalão) pode calcular-se de uma vez ou produto a produto.
+Opções: A) arredondar uma vez por grupo, e as contas batem ao cêntimo; B) arredondar o IVA de cada produto e depois somar, como fazem os programas de faturação.
+Escolha: B.
+Porquê: ficam diferenças de cêntimos entre o IVA e `base × taxa` (no máximo 8 × 0,005 = 0,04 €), como nas faturas reais. Isso põe à prova a tolerância de 0,05 € da S1.7 sem gerar falsos alertas. Há um teste que confirma que existem diferenças e que nenhuma passa a tolerância.

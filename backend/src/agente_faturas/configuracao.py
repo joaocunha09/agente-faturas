@@ -9,6 +9,7 @@ from typing import Any
 
 import yaml
 
+from agente_faturas.nucleo.contexto import Contexto, Empresa
 from agente_faturas.nucleo.iva import TabelaIVA
 
 # configuracao.py → agente_faturas → src → backend → raiz do repositório
@@ -30,6 +31,23 @@ def carregar_tabela_iva(pasta: Path | None = None) -> TabelaIVA:
     """Lê e valida iva.yaml. Sem `pasta`, usa pasta_config()."""
     pasta = pasta if pasta is not None else pasta_config()
     return TabelaIVA(periodos=_ler_yaml(pasta / "iva.yaml"))
+
+
+def carregar_empresa(pasta: Path | None = None) -> Empresa:
+    """Lê e valida empresa.yaml. Sem `pasta`, usa pasta_config()."""
+    pasta = pasta if pasta is not None else pasta_config()
+    return Empresa.model_validate(_ler_yaml(pasta / "empresa.yaml"))
+
+
+def carregar_contexto(pasta: Path | None = None) -> Contexto:
+    """Lê os YAML da configuração e constrói o Contexto que o núcleo recebe."""
+    pasta = pasta if pasta is not None else pasta_config()
+    return Contexto(
+        nif_empresa=carregar_empresa(pasta).nif,
+        tabela_iva=carregar_tabela_iva(pasta),
+        fornecedores=_ler_yaml(pasta / "fornecedores.yaml"),
+        centros_custo=_ler_yaml(pasta / "centros_custo.yaml"),
+    )
 
 
 def _ler_yaml(caminho: Path) -> Any:

@@ -337,7 +337,7 @@ def test_contexto_normaliza_o_nif_da_empresa():
 
 @pytest.mark.parametrize("nif", ["509999990", "123", ""])
 def test_contexto_recusa_nif_da_empresa_invalido(nif):
-    with pytest.raises(ValidationError, match="NIF da empresa"):
+    with pytest.raises(ValidationError, match="NIF inválido"):
         Contexto(nif_empresa=nif, tabela_iva=carregar_tabela_iva())
 
 
