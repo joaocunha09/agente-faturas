@@ -165,7 +165,7 @@ Ficheiro: `nucleo/validacoes.py`. Funções puras: recebem `DadosFatura` e conte
 
 **Pronto quando:** cada alerta tem pelo menos um teste que o provoca e um que não o provoca; o exemplo oficial da AT, com o NIF de adquirente configurado como `999999990`, não gera `SOMA_NAO_BATE` nem `IVA_NAO_BATE` (porque usa as taxas de 2019).
 
-### [ ] S1.8 Gerador de faturas sintéticas e gabarito [Obrigatório] (~3 h)
+### [x] S1.8 Gerador de faturas sintéticas e gabarito [Obrigatório] (~3 h)
 Ficheiros: `scripts/gerar_faturas.py`, `config/fornecedores.yaml`, `config/centros_custo.yaml`, `config/empresa.yaml`.
 
 **Empresa fictícia:** "Hotel Exemplo da Terceira, Lda.", Angra do Heroísmo, NIF gerado válido.

@@ -231,3 +231,11 @@ Contexto: o IVA de um grupo (espaço fiscal + escalão) pode calcular-se de uma 
 Opções: A) arredondar uma vez por grupo, e as contas batem ao cêntimo; B) arredondar o IVA de cada produto e depois somar, como fazem os programas de faturação.
 Escolha: B.
 Porquê: ficam diferenças de cêntimos entre o IVA e `base × taxa` (no máximo 8 × 0,005 = 0,04 €), como nas faturas reais. Isso põe à prova a tolerância de 0,05 € da S1.7 sem gerar falsos alertas. Há um teste que confirma que existem diferenças e que nenhuma passa a tolerância.
+
+
+## D-031: as fotografias são verificadas com o zxing no próprio gerador
+Data: 2026-12-04
+Contexto: cada `foto_qr` tem de ter um QR legível e cada `foto_desfocada` não. Os mesmos parâmetros de distorção podem resultar numa página e falhar noutra.
+Opções: A) parâmetros fixos, confiando que resultam; B) o gerador lê cada fotografia com o zxing e tenta níveis por uma ordem fixa: cada vez menos distorção até o QR se ler (`foto_qr`), cada vez mais desfocagem até deixar de se ler (`foto_desfocada`). Se nenhum nível servir, dá erro.
+Escolha: B.
+Porquê: com A, uma `foto_qr` ilegível estragaria a avaliação da S3 sem ninguém dar por isso, e o sistema seria penalizado por um ficheiro que não cumpre a sua categoria. Com B, a categoria de cada ficheiro é garantida, e o resultado continua reprodutível, porque as tentativas seguem uma ordem fixa com a mesma semente. A `foto_desfocada` usa o menor nível que chega, para o texto continuar legível pelo LLM. Custo: gerar os 40 ficheiros demora cerca de 10 s.
