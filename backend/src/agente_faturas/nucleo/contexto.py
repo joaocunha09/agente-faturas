@@ -1,6 +1,6 @@
 """O contexto que o núcleo recebe: a configuração da empresa (CLAUDE.md, Arquitetura).
 
-Vai crescendo com as tarefas: os fornecedores e os centros de custo entram mais tarde.
+Vai crescendo com as tarefas: os fornecedores e os centros de custo entram na S1.8.
 """
 
 from decimal import Decimal
