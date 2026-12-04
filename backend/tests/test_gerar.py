@@ -1,4 +1,4 @@
-"""Testes dos ficheiros gerados (S1.8): PDF, QR, gabarito e reprodutibilidade."""
+"""Testes dos ficheiros gerados (S1.8): PDF, fotografias, QR, gabarito e reprodutibilidade."""
 
 import hashlib
 from datetime import date
@@ -13,6 +13,7 @@ from agente_faturas.nucleo.modelos import CodigoAlerta, DadosFatura
 from agente_faturas.nucleo.qr import interpretar_qr, parece_qr_fatura
 from agente_faturas.nucleo.validacoes import validar
 from agente_faturas.sintetico.dados import Categoria, EntradaGabarito
+from agente_faturas.sintetico.foto import ler_codigos
 from agente_faturas.sintetico.gerar import gerar
 
 HOJE = date(2026, 12, 3)
@@ -39,7 +40,7 @@ def gabarito(pasta) -> list[EntradaGabarito]:
     return [EntradaGabarito.model_validate_json(linha) for linha in linhas]
 
 
-def ler_codigos(caminho: Path) -> list[zxingcpp.Barcode]:
+def ler_codigos_pdf(caminho: Path) -> list[zxingcpp.Barcode]:
     """Todos os códigos (QR e outros) na primeira página de um PDF."""
     pagina = pdfium.PdfDocument(caminho.read_bytes())[0]
     return zxingcpp.read_barcodes(pagina.render(scale=ESCALA).to_pil())
@@ -75,15 +76,14 @@ def test_gabarito_com_40_linhas(gabarito):
     assert gabarito[0].ficheiro == "001_pdf_qr.pdf"
 
 
-def test_um_pdf_por_documento_em_pdf(pasta, gabarito):
-    pdfs = sorted(caminho.name for caminho in (pasta / "faturas").glob("*.pdf"))
-    assert pdfs == [e.ficheiro for e in gabarito if e.ficheiro.endswith(".pdf")]
-    assert len(pdfs) == 27
+def test_um_ficheiro_por_linha_do_gabarito(pasta, gabarito):
+    ficheiros = sorted(caminho.name for caminho in (pasta / "faturas").iterdir())
+    assert ficheiros == [entrada.ficheiro for entrada in gabarito]
 
 
 def test_qr_de_cada_pdf_da_os_valores_do_gabarito(pasta, gabarito):
     for entrada in (e for e in gabarito if e.categoria is Categoria.PDF_QR):
-        codigos = ler_codigos(pasta / "faturas" / entrada.ficheiro)
+        codigos = ler_codigos_pdf(pasta / "faturas" / entrada.ficheiro)
         textos = [codigo.text for codigo in codigos if parece_qr_fatura(codigo.text)]
         assert len(textos) == 1, entrada.ficheiro
         assert campos_do_qr(interpretar_qr(textos[0])) == campos_do_qr(entrada.dados())
@@ -92,7 +92,7 @@ def test_qr_de_cada_pdf_da_os_valores_do_gabarito(pasta, gabarito):
 def test_qr_conforme_a_at(pasta, gabarito):
     # Correção de erros M e pelo menos 30 mm de lado (docs/REGRAS_AT.md, secção 1)
     for entrada in (e for e in gabarito if e.categoria is Categoria.PDF_QR):
-        (codigo,) = ler_codigos(pasta / "faturas" / entrada.ficheiro)
+        (codigo,) = ler_codigos_pdf(pasta / "faturas" / entrada.ficheiro)
         lado = (codigo.position.top_right.x - codigo.position.top_left.x) / ESCALA
         assert codigo.ec_level == "M", entrada.ficheiro
         assert lado * MM_POR_PONTO >= 30, entrada.ficheiro
@@ -100,8 +100,21 @@ def test_qr_conforme_a_at(pasta, gabarito):
 
 def test_pdf_sem_qr_nao_tem_codigos(pasta, gabarito):
     for entrada in (e for e in gabarito if e.categoria is Categoria.PDF_SEM_QR):
-        assert ler_codigos(pasta / "faturas" / entrada.ficheiro) == [], entrada.ficheiro
+        assert ler_codigos_pdf(pasta / "faturas" / entrada.ficheiro) == [], entrada.ficheiro
 
+
+def test_qr_de_cada_foto_qr_da_os_valores_do_gabarito(pasta, gabarito):
+    for entrada in (e for e in gabarito if e.categoria is Categoria.FOTO_QR):
+        jpeg = (pasta / "faturas" / entrada.ficheiro).read_bytes()
+        textos = [texto for texto in ler_codigos(jpeg) if parece_qr_fatura(texto)]
+        assert len(textos) == 1, entrada.ficheiro
+        assert campos_do_qr(interpretar_qr(textos[0])) == campos_do_qr(entrada.dados())
+
+
+def test_foto_desfocada_nao_tem_qr_legivel(pasta, gabarito):
+    for entrada in (e for e in gabarito if e.categoria is Categoria.FOTO_DESFOCADA):
+        jpeg = (pasta / "faturas" / entrada.ficheiro).read_bytes()
+        assert not any(parece_qr_fatura(texto) for texto in ler_codigos(jpeg)), entrada.ficheiro
 
 def test_validacoes_sobre_o_gabarito(gabarito):
     contexto = carregar_contexto()
