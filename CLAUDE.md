@@ -120,6 +120,8 @@ docs/            PLANO.md, REGRAS_AT.md, DECISOES.md, DIARIO.md, arquitetura.md
 Backend (a partir de `backend/`):
 - `uv sync`: instalar dependências
 - `uv run pytest`: testes
+- `uv run pytest -m "not lento"`: só os testes rápidos (sem gerar os ficheiros de eval)
+- `git config core.hooksPath .githooks`: uma vez por clone, ativa o hook de pre-commit (D-034)
 - `uv run ruff check . && uv run ruff format --check .`: lint
 - `uv run uvicorn agente_faturas.api.main:app --reload`: API em desenvolvimento
 - `uv run python scripts/gerar_faturas.py --seed 42 --saida ../eval/faturas`: gerar as faturas sintéticas

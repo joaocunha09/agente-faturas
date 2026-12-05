@@ -14,7 +14,6 @@ dependencies = [
     "pypdfium2>=5.15.2",
     "python-multipart>=0.0.34",
     "pyyaml>=6.0.4",
-    "qrcode>=8.2",
     "reportlab>=5.1.0",
     "supabase>=2.34.1",
     "uvicorn[standard]>=0.54.0",
@@ -28,6 +27,7 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
+    "qrcode>=8.2",
     "ruff>=0.17.6",
 ]
 
@@ -40,3 +40,6 @@ select = ["E", "W", "F", "I", "UP", "B", "SIM"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra --strict-markers"
+markers = [
+    "lento: gera ou fotografa os ficheiros de eval (cerca de 30 s no total)",
+]

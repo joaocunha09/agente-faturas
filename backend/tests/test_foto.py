@@ -9,6 +9,9 @@ from agente_faturas.sintetico.dados import FaturaSintetica, gerar_faturas, texto
 from agente_faturas.sintetico.foto import fotografar, ler_codigos, pagina_em_imagem
 from agente_faturas.sintetico.pdf import desenhar_pdf
 
+# Geram ou fotografam documentos: no dia a dia, saltar com pytest -m "not lento"
+pytestmark = pytest.mark.lento
+
 
 @pytest.fixture(scope="module")
 def fatura() -> FaturaSintetica:

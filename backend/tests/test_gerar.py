@@ -16,6 +16,9 @@ from agente_faturas.sintetico.dados import Categoria, EntradaGabarito
 from agente_faturas.sintetico.foto import ler_codigos
 from agente_faturas.sintetico.gerar import gerar
 
+# Geram ou fotografam documentos: no dia a dia, saltar com pytest -m "not lento"
+pytestmark = pytest.mark.lento
+
 HOJE = date(2026, 12, 3)
 FORA_DAS_VALIDACOES = {
     CodigoAlerta.DUPLICADO,
