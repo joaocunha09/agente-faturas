@@ -1,0 +1,9 @@
+# Centros de custo do hotel fictício: código → descrição.
+# É uma lista fechada: o centro de cada fatura tem de ser um destes (CLAUDE.md, Configuração).
+
+quartos: Alojamento e limpeza dos quartos, têxteis e amenities
+restauracao: Restaurante e bar, alimentos e bebidas
+spa: Spa e bem-estar
+manutencao: Manutenção do edifício, dos equipamentos, dos jardins e da piscina
+lavandaria: Lavandaria e tratamento de roupa
+administrativo: Serviços gerais, energia, comunicações e escritório

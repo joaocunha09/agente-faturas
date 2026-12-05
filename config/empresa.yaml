@@ -1,0 +1,8 @@
+# Empresa adquirente da demo (fictícia). O NIF é o que as faturas têm de trazer no campo B
+# do QR; se trouxerem outro, há o alerta NIF_ADQUIRENTE_DIFERENTE.
+# O NIF foi gerado com gerar_nif_valido("5", random.Random(2026)): tem o dígito de controlo
+# certo, mas não pertence a esta empresa, que não existe (docs/REGRAS_AT.md, secção 3).
+
+nome: Hotel Exemplo da Terceira, Lda.
+nif: "515881392"
+morada: Rua do Exemplo, 1, 9700-000 Angra do Heroísmo

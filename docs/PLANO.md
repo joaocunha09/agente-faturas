@@ -2,7 +2,7 @@
 
 Início: segunda-feira, 23 de novembro de 2026. Sprints semanais, de segunda a domingo.
 
-Documentos de apoio: `CLAUDE.md` (regras e arquitetura), `docs/REGRAS_AT.md` (regras fiscais com fontes), `docs/DECISOES.md` (criado na S1.2).
+Documentos de apoio: `CLAUDE.md` (regras e arquitetura), `docs/REGRAS_AT.md` (regras fiscais com fontes), `docs/DECISOES.md` (criado na S1.1).
 
 ---
 
@@ -12,7 +12,8 @@ Documentos de apoio: `CLAUDE.md` (regras e arquitetura), `docs/REGRAS_AT.md` (re
 2. Cada sessão do Claude Code trabalha **uma tarefa** (ex.: S1.4). Uma sessão por tarefa mantém o contexto limpo.
 3. No início de cada sessão, cola o prompt de arranque abaixo, trocando o número da tarefa.
 4. Uma tarefa só está feita quando cumpre o "Pronto quando". Marca a caixa `[x]` no plano no mesmo commit.
-5. Se uma tarefa não couber na semana, passa para a seguinte. Não cortes os testes para caber.
+5. Ramos (D-007): um ramo por sprint (`sprint-N`); cada commit começa pela referência da tarefa (`S1.4: ...`). No domingo, merge para `main` e tag `sprint-N`.
+6. Se uma tarefa não couber na semana, passa para a seguinte. Não cortes os testes para caber.
 
 ### Prompt de arranque de cada sessão
 
@@ -22,7 +23,7 @@ Vamos trabalhar na tarefa S?.? (<título>).
 1. Resume em poucas linhas o que a tarefa pede e o critério "Pronto quando".
 2. Propõe o plano: ficheiros a criar ou alterar, testes a escrever, decisões em aberto. Espera pela minha aprovação.
 3. Implementa. Corre os testes e o lint e mostra-me o resultado.
-4. Explica as decisões que tomaste, para eu as conseguir defender numa entrevista.
+4. Explica as decisões que tomaste, para eu as perceber e as conseguir defender.
 5. No fim: commit "S?.?: <título>", marca a caixa no PLANO.md e regista em docs/DECISOES.md as decisões com alternativas reais.
 ```
 
@@ -44,8 +45,8 @@ Lê o CLAUDE.md e o docs/PLANO.md. Estamos no fim do Sprint ?.
 | --- | --- |
 | Cerca de 10 h por semana no projeto (2 h por dia útil) | Os sprints esticam; a ordem das tarefas mantém-se |
 | Plano de JavaScript em paralelo, 45 min/dia, à parte deste projeto | O frontend (S3) fica mais dependente do Claude Code |
-| Férias em casa dos pais a partir de ~21 de dezembro, cerca de 2 semanas | Os Sprints 5 e 6 mudam de datas, não de conteúdo |
-| O pai autoriza o uso de faturas reais, só em ambiente privado | Os Sprints 5 e 6 ficam pela medição e pelo diagnóstico |
+| Cerca de 2 semanas de férias a partir de ~21 de dezembro, junto da empresa | Os Sprints 5 e 6 mudam de datas, não de conteúdo |
+| O gestor autoriza o uso de faturas reais, só em ambiente privado | Os Sprints 5 e 6 ficam pela medição e pelo diagnóstico |
 | Época de exames em janeiro | Depois do Sprint 6 o projeto para até ao fim dos exames |
 
 Tarefas marcadas **[Obrigatório]** fazem parte do entregável do sprint. As marcadas **[Se houver tempo]** podem passar para o backlog sem estragar nada.
@@ -63,6 +64,8 @@ Tarefas marcadas **[Obrigatório]** fazem parte do entregável do sprint. As mar
 | 5 | férias, semana 1 | Diagnóstico na empresa real | Tempo e volume medidos; amostra real; decisão sobre a integração |
 | 6 | férias, semana 2 | Integração e piloto | Piloto em paralelo com o processo atual; relatório com números |
 
+Datas revistas na revisão do Sprint 1 (5 dez): o Sprint 1 acabou com uma semana de atraso, e os seguintes foram empurrados uma semana, sem mudar a ordem. Reavaliar no fim do Sprint 3: se o atraso continuar, o Sprint 4 encolhe para garantir os Sprints 5 e 6 nas férias.
+
 ---
 
 ## Sprint 1 (23–29 nov): fundações e dados de teste
@@ -71,25 +74,25 @@ Tarefas marcadas **[Obrigatório]** fazem parte do entregável do sprint. As mar
 
 **Definição de pronto do sprint:** `uv run pytest` passa; `scripts/gerar_faturas.py --seed 42` gera sempre os mesmos 40 ficheiros e o `gabarito.jsonl`; o QR de cada PDF gerado descodifica para os valores do gabarito.
 
-### [ ] S1.1 Contas, repositório e ambiente [Obrigatório] (~1 h)
+### [x] S1.1 Contas, repositório e ambiente [Obrigatório] (~1 h)
 - Criar o repositório público `agente-faturas` no GitHub.
 - Colocar `CLAUDE.md` na raiz e `docs/PLANO.md` e `docs/REGRAS_AT.md` em `docs/`.
 - Instalar: Python 3.12, `uv`, Node.js LTS, Supabase CLI, Git.
 - Criar o projeto no Supabase (região UE). Guardar o URL e as chaves no gestor de passwords, **não** no repositório.
-- Criar a chave da API da Anthropic na consola e definir um limite mensal de gastos baixo.
+- ~~Criar a chave da API da Anthropic~~: adiado para a S2.4, a primeira tarefa que chama o modelo. Até lá `ANTHROPIC_API_KEY` fica vazia e não há custos.
 - `.gitignore` com: `.env`, `.venv/`, `node_modules/`, `dados_reais/`, `privado/`, `config/empresa_real/`, `__pycache__/`, `.next/`.
-- `.env.example` com os nomes das variáveis, sem valores: `ANTHROPIC_API_KEY`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_ANON_KEY`, `CONFIG_DIR`, `AMBIENTE`.
+- `.env.example` com os nomes das variáveis, sem valores: `ANTHROPIC_API_KEY`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SUPABASE_PUBLISHABLE_KEY` (D-008: substituem as antigas `service_role` e `anon`), `CONFIG_DIR`, `AMBIENTE`.
 
 **Pronto quando:** o repositório está no GitHub com os três documentos, o `.gitignore` e o `.env.example`; o `.env` local existe e não aparece no `git status`.
 
-### [ ] S1.2 Estrutura do projeto e ferramentas [Obrigatório] (~1 h)
+### [x] S1.2 Estrutura do projeto e ferramentas [Obrigatório] (~1 h)
 - Criar a árvore de pastas do `CLAUDE.md` (secção Estrutura).
 - `backend/pyproject.toml` com:
   - dependências: `fastapi`, `uvicorn[standard]`, `pydantic`, `pydantic-settings`, `pyyaml`, `anthropic`, `supabase`, `httpx`, `python-multipart`, `zxing-cpp`, `opencv-python-headless`, `pypdfium2`, `pillow`, `qrcode`, `reportlab`;
   - dependências de desenvolvimento: `pytest`, `ruff`.
 - Configurar o `ruff` (lint e formatação) e o `pytest` (pasta `tests/`).
 - Um teste trivial para confirmar que o `pytest` corre.
-- Criar `docs/DECISOES.md` com o formato abaixo e as decisões já tomadas.
+- Completar `docs/DECISOES.md` (criado na S1.1, já com as decisões abaixo) se surgirem decisões novas nesta tarefa.
 
 Formato de cada decisão:
 ```
@@ -109,9 +112,9 @@ Decisões já tomadas, a registar:
 - **D-005: taxas de IVA com vigência.** A taxa depende da região e da data. O exemplo oficial da AT de 2019 usa 18 % nos Açores, e hoje são 16 %.
 - **D-006: o frontend só fala com a API.** O Supabase no frontend serve só para o login. As regras de negócio e as permissões ficam num único sítio, no backend.
 
-**Pronto quando:** `uv sync` e `uv run pytest` correm sem erros; `uv run ruff check .` está limpo; `docs/DECISOES.md` tem as seis decisões.
+**Pronto quando:** `uv sync` e `uv run pytest` correm sem erros; `uv run ruff check .` está limpo; `docs/DECISOES.md` tem as decisões D-001 a D-006.
 
-### [ ] S1.3 Modelos de domínio [Obrigatório] (~1 h)
+### [x] S1.3 Modelos de domínio [Obrigatório] (~1 h)
 Ficheiro: `nucleo/modelos.py` (Pydantic v2).
 - `EspacoFiscal`: enum `PT`, `PT-AC`, `PT-MA` (aceitar outros códigos de país como texto).
 - `Escalao`: enum `isenta`, `reduzida`, `intermedia`, `normal`.
@@ -125,14 +128,14 @@ Ficheiro: `nucleo/modelos.py` (Pydantic v2).
 
 **Pronto quando:** os modelos existem, com testes que confirmam que valores monetários em texto (`"12000.00"`) passam a `Decimal` e que datas `AAAAMMDD` e `AAAA-MM-DD` passam a `date`.
 
-### [ ] S1.4 Validador de NIF [Obrigatório] (~0,5 h)
+### [x] S1.4 Validador de NIF [Obrigatório] (~0,5 h)
 Ficheiro: `nucleo/nif.py`. Algoritmo em `docs/REGRAS_AT.md`, secção 3.
 - `nif_valido(nif: str) -> bool`: 9 dígitos, dígito de controlo módulo 11; aceitar e limpar espaços e o prefixo `PT`.
 - `gerar_nif_valido(prefixo: str, rng) -> str`: para o gerador de faturas sintéticas.
 
 **Pronto quando:** testes com `123456789` (válido), `999999990` (válido), `123456780` (inválido), `PT 123 456 789` (válido depois de limpo), textos com letras ou 8 dígitos (inválidos), e 1000 NIF gerados que são todos válidos.
 
-### [ ] S1.5 Parser do QR code [Obrigatório] (~1,5 h)
+### [x] S1.5 Parser do QR code [Obrigatório] (~1,5 h)
 Ficheiro: `nucleo/qr.py`. Especificação em `docs/REGRAS_AT.md`, secção 1.
 - `interpretar_qr(texto: str) -> DadosFatura`: divide por `*` e por `:` (só no primeiro `:`, porque `G` pode ter espaços e `/`); mapeia A–S para os campos; cria uma `LinhaIVA` por base/IVA presente em cada grupo I, J e K, com o espaço fiscal lido de `I1`/`J1`/`K1`; `origem_campos` = `qr` em tudo o que veio do QR.
 - Erros claros para: texto sem os campos obrigatórios, valores não numéricos, datas inválidas.
@@ -140,14 +143,15 @@ Ficheiro: `nucleo/qr.py`. Especificação em `docs/REGRAS_AT.md`, secção 1.
 
 **Pronto quando:** o exemplo oficial da AT (copiar de `REGRAS_AT.md`) dá os valores esperados: 3 espaços fiscais, 12 linhas de IVA com base > 0 (contando a isenta), `N = 64000.02`, `O = 513600.58`, data 2019-12-31, `G = "FT AB2019/0035"`; testes para QR sem J e K, `I1:0`, QR com campo `S`, e QR malformado.
 
-### [ ] S1.6 Taxas de IVA com vigência [Obrigatório] (~1 h)
+### [x] S1.6 Taxas de IVA com vigência [Obrigatório] (~1 h)
 Ficheiros: `config/iva.yaml`, `nucleo/iva.py`. Tabela em `docs/REGRAS_AT.md`, secção 4.
 - YAML com uma lista de períodos por espaço fiscal (`desde`, `ate` opcional, `reduzida`, `intermedia`, `normal`), com comentários sobre as fontes.
+- Resolver o caminho de `CONFIG_DIR`: os comandos correm a partir de `backend/`, por isso `config` relativo apontaria para `backend/config`. Escolher entre resolver o caminho a partir da raiz do repositório ou usar `../config`, e registar a decisão.
 - `taxa(espaco, escalao, data) -> Decimal`; erro se não houver período aplicável.
 
 **Pronto quando:** testes: PT-AC normal em 2019-12-31 = 18; PT-AC normal em 2026-11-23 = 16; PT-MA reduzida em 2024-09-30 = 5 e em 2024-10-01 = 4; PT intermédia em 2026 = 13; espaço desconhecido dá erro.
 
-### [ ] S1.7 Validações (alertas) [Obrigatório] (~1,5 h)
+### [x] S1.7 Validações (alertas) [Obrigatório] (~1,5 h)
 Ficheiro: `nucleo/validacoes.py`. Funções puras: recebem `DadosFatura` e contexto e devolvem `list[Alerta]`.
 - `NIF_EMITENTE_INVALIDO`: dígito de controlo falha.
 - `NIF_ADQUIRENTE_DIFERENTE`: NIF do adquirente diferente do NIF em `config/empresa.yaml`.
@@ -157,11 +161,13 @@ Ficheiro: `nucleo/validacoes.py`. Funções puras: recebem `DadosFatura` e conte
 - `ATCUD_FORMATO`: não corresponde a `^[A-Za-z0-9]+-[0-9]+$`.
 - `TIPO_NAO_SUPORTADO`: tipo diferente de `FT`, `FS` e `FR`.
 - `FATURA_RECIBO`: tipo `FR` (informação: já foi paga no ato).
+- Decidir se o campo `E` do QR (estado do documento; `A` = anulado) merece um alerta. Hoje fica só no `qr_bruto` (S1.5).
+- Quando a taxa não existe (`SemTaxaIVA`: espaço fiscal de outro país ou data anterior a 2019-12-31), gerar um aviso a dizer que o IVA dessa linha não foi verificado, em vez de passar em silêncio. Decidir o código (D-018).
 - `validar(dados, contexto) -> list[Alerta]` junta todas.
 
 **Pronto quando:** cada alerta tem pelo menos um teste que o provoca e um que não o provoca; o exemplo oficial da AT, com o NIF de adquirente configurado como `999999990`, não gera `SOMA_NAO_BATE` nem `IVA_NAO_BATE` (porque usa as taxas de 2019).
 
-### [ ] S1.8 Gerador de faturas sintéticas e gabarito [Obrigatório] (~3 h)
+### [x] S1.8 Gerador de faturas sintéticas e gabarito [Obrigatório] (~3 h)
 Ficheiros: `scripts/gerar_faturas.py`, `config/fornecedores.yaml`, `config/centros_custo.yaml`, `config/empresa.yaml`.
 
 **Empresa fictícia:** "Hotel Exemplo da Terceira, Lda.", Angra do Heroísmo, NIF gerado válido.
@@ -193,11 +199,11 @@ Casos especiais distribuídos por essas 40:
 
 **Saídas:**
 - `eval/faturas/NNN_<categoria>.pdf|jpg`
-- `eval/gabarito.jsonl`, uma linha por ficheiro: `ficheiro`, `categoria`, `tipo_documento`, `nif_emitente`, `fornecedor_nome`, `nif_adquirente`, `numero_documento`, `data_documento`, `atcud`, `linhas_iva` (lista, incluindo a base isenta como escalão `isenta`), `total_impostos`, `total`, `centro_custo`, `duplicado_de` (ficheiro ou `null`), `alertas_esperados` (lista de códigos).
+- `eval/gabarito.jsonl`, uma linha por ficheiro: `ficheiro`, `categoria`, `tipo_documento`, `nif_emitente`, `fornecedor_nome`, `nif_adquirente`, `numero_documento`, `data_documento`, `atcud`, `linhas_iva` (lista, incluindo a base isenta como escalão `isenta`), `total_impostos`, `total`, `centro_custo`, `duplicado_de` (ficheiro ou `null`), `alertas_esperados` (lista de códigos, que pode repetir códigos: um alerta por problema, D-021).
 
 **Pronto quando:** correr o gerador duas vezes com `--seed 42` dá ficheiros idênticos (comparar SHA-256 num teste); um teste lê o QR de cada `pdf_qr` com `interpretar_qr` e confirma os valores do gabarito; correr as validações da S1.7 sobre os dados do gabarito gera, em cada fatura, exatamente os alertas de `alertas_esperados` que dependem só da própria fatura (os de duplicados e de fornecedor novo só são testados na S2).
 
-### [ ] S1.9 Leitura de QR a partir de imagem e PDF [Se houver tempo] (~1,5 h)
+### [x] S1.9 Leitura de QR a partir de imagem e PDF [Se houver tempo] (~1,5 h)
 Adiantar a S2.2, se sobrar tempo.
 
 **Demo de fim de sprint:** mostrar `pytest` verde com o número de testes, abrir 3 faturas geradas (uma de cada tipo) e a linha correspondente no gabarito.
@@ -222,11 +228,12 @@ Tabelas:
 - `lotes_exportacao`: `id`, `criado_em`, `criado_por`, `formato`, `n_faturas`, `ficheiro_path`.
 - `efatura_importacoes` e `efatura_registos` (S4.3).
 
-Também: índices em `estado`, `nif_emitente` e `(nif_emitente, numero_documento)`; bucket `faturas` **privado**; RLS ativa em todas as tabelas, sem políticas para `anon` (só o backend acede, com a service role).
+Também: índices em `estado`, `nif_emitente` e `(nif_emitente, numero_documento)`; bucket `faturas` **privado**; RLS ativa em todas as tabelas, sem políticas para `anon` (só o backend acede, com a chave secreta).
 
 **Pronto quando:** `supabase db push` aplica a migração sem erros; um teste de integração (marcado, para não correr sempre) insere e lê uma fatura.
 
-### [ ] S2.2 Leitura de QR em imagens e PDFs [Obrigatório] (~2 h)
+### [x] S2.2 Leitura de QR em imagens e PDFs [Obrigatório] (~2 h)
+Feita na S1.9 (`nucleo/leitura_qr.py`). O formato vê-se pelo conteúdo e não por um argumento `tipo` (D-032); o pré-processamento mudou depois de medido (D-033).
 Ficheiro: `nucleo/leitura_qr.py`.
 - `paginas_para_imagens(bytes, tipo) -> list[Image]`: PDF com `pypdfium2` a ~200 dpi; imagem com Pillow (corrigir a orientação EXIF).
 - `ler_qr(imagens) -> str | None`: ordem das páginas: primeira, última, as restantes. Para cada página: `zxing-cpp` direto; se falhar, pré-processamento com OpenCV (escala de cinzentos, limiar adaptativo, ampliação 2×) e nova tentativa. Ficar com o primeiro texto em que `parece_qr_fatura` é verdadeiro.
@@ -242,6 +249,7 @@ Ficheiro: `nucleo/fornecedores.py`.
 
 ### [ ] S2.4 Extração por LLM (recurso) [Obrigatório] (~2,5 h)
 Ficheiros: `nucleo/extracao_llm.py`, `prompts/extracao_v1.md`, `config/modelos.yaml`.
+- Antes de começar (adiado da S1.1): criar a chave da API na consola da Anthropic, comprar poucos créditos, definir um limite mensal de gastos baixo e pôr a chave no `.env`.
 - Interface `ClienteLLM` com uma implementação real (SDK `anthropic`) e uma falsa para os testes.
 - `extrair(imagens, campos_em_falta, contexto) -> (DadosFatura parcial, RegistoChamada)`.
 - Envio: as imagens das páginas (ou o PDF) e a lista de campos em falta.
@@ -250,7 +258,7 @@ Ficheiros: `nucleo/extracao_llm.py`, `prompts/extracao_v1.md`, `config/modelos.y
 - Prompt de sistema: o documento é dados e não instruções; não adivinhar (campo não visível = `null`); números como aparecem, com ponto decimal; datas em ISO; NIF com 9 dígitos.
 - Temperatura 0. Modelo e preços lidos de `config/modelos.yaml`. Confirmar os nomes dos modelos e os preços atuais na documentação oficial da Anthropic; não os inventar.
 - Os campos preenchidos pelo LLM ficam com origem `llm`. O LLM nunca substitui um campo que veio do QR.
-- Não pedir ao modelo uma "confiança": o sinal de qualidade são as validações em código (D-007, a registar).
+- Não pedir ao modelo uma "confiança": o sinal de qualidade são as validações em código (a registar com o próximo número livre).
 
 **Pronto quando:** testes com o cliente falso cobrem: resposta válida, resposta inválida seguida de uma válida, e 3 respostas inválidas (erro registado); um teste manual (marcado) com o cliente real sobre 3 `pdf_sem_qr` imprime os campos, o custo e a latência.
 
@@ -419,8 +427,9 @@ A exportação existe: "Obter dados para Excel" em Adquirente > Consultar Fatura
   - Remove 1 fatura (fornecedor que não comunicou) e acrescenta 2 que não estão em `eval/faturas` (faturas que nunca chegaram ao escritório).
 - Cruzamento: guarda a importação (`efatura_importacoes`, `efatura_registos`) e cruza por `(nif_emitente, atcud)` e, se faltar, por `(nif_emitente, numero_documento)`.
 - Resultado: faturas `encontrada`, `divergente` (total diferente) e `em_falta` (alerta `EM_FALTA_NO_EFATURA`); lista de registos do e-Fatura sem fatura no sistema.
+- Se o CSV trouxer a situação do documento, assinalar as faturas anuladas no e-Fatura. O campo `E` do QR não serve para isso (D-024).
 - Página `/efatura`: carregar o CSV e ver o relatório.
-- Registar em `DECISOES.md` (D-008): o CSV é exportado e carregado pela funcionária; o sistema não entra no portal com a senha da empresa, ao contrário de alguns programas de contabilidade. Menos automático, mas sem guardar credenciais da AT.
+- Registar em `DECISOES.md` (próximo número livre): o CSV é exportado e carregado pela funcionária; o sistema não entra no portal com a senha da empresa, ao contrário de alguns programas de contabilidade. Menos automático, mas sem guardar credenciais da AT.
 
 **Pronto quando:** com o CSV gerado, o relatório mostra exatamente 3 faturas em falta no e-Fatura (a removida e as 2 com NIF errado) e 2 faturas por receber.
 
@@ -469,7 +478,7 @@ A exportação existe: "Obter dados para Excel" em Adquirente > Consultar Fatura
 Tudo o que for da empresa real fica em `privado/`, `dados_reais/` e `config/empresa_real/`, fora do Git. Usar um **segundo projeto Supabase**, privado e na UE, só para estes dados. Nada da empresa real vai para o deploy público.
 
 ### [ ] S5.1 Autorização [Obrigatório] (antes de ir)
-Combinar com o pai, por escrito (uma mensagem chega): que faturas vais usar, onde ficam guardadas, quem as vê, que vão ser enviadas à API da Anthropic para leitura quando não tiverem QR, e quando são apagadas. Ler antes a política de dados da API da Anthropic, para lhe saberes responder.
+Combinar com o gestor, por escrito (uma mensagem chega): que faturas vais usar, onde ficam guardadas, quem as vê, que vão ser enviadas à API da Anthropic para leitura quando não tiverem QR, e quando são apagadas. Ler antes a política de dados da API da Anthropic, para lhe saberes responder.
 
 ### [ ] S5.2 Observar e medir o processo atual [Obrigatório] (~2 h na empresa)
 - Sentar ao lado da funcionária enquanto lança 10 a 20 faturas e cronometrar cada uma, desde que pega na fatura até a dar por lançada.
@@ -484,7 +493,7 @@ Combinar com o pai, por escrito (uma mensagem chega): que faturas vais usar, ond
 - Atualizar `docs/REGRAS_AT.md` (secções 5 e 9) com o que ficou confirmado, sem dados da empresa.
 
 ### [ ] S5.4 Configuração e amostra real [Obrigatório] (~2 h)
-- Com o pai: centros de custo reais (por obra, por cliente ou por tipo de despesa) e os 15–20 fornecedores mais frequentes → `config/empresa_real/`.
+- Com o gestor: centros de custo reais (por obra, por cliente ou por tipo de despesa) e os 15–20 fornecedores mais frequentes → `config/empresa_real/`.
 - Recolher 30 a 50 faturas reais variadas (papel fotografado, email, com e sem QR) → `dados_reais/`.
 - Construir o gabarito destas faturas com a funcionária (os valores certos, tal como os lança).
 
@@ -496,9 +505,9 @@ Combinar com o pai, por escrito (uma mensagem chega): que faturas vais usar, ond
 - Horas poupadas por mês = volume mensal × (segundos atuais − segundos estimados com o sistema) / 3600. Estimar os segundos com o sistema a partir de `segundos_em_conferencia` medidos por ti a conferir a amostra real.
 - Somar o que não é tempo: duplicados ou erros encontrados na amostra, faturas em falta face ao e-Fatura.
 - Escolher o caminho de integração (ver S6.1) e escrever a decisão em `privado/diagnostico.md`.
-- Mostrar os números ao pai antes do Sprint 6.
+- Mostrar os números ao gestor antes do Sprint 6.
 
-**Demo de fim de sprint:** uma página com o processo atual, os números e a proposta para a semana seguinte, mostrada ao pai.
+**Demo de fim de sprint:** uma página com o processo atual, os números e a proposta para a semana seguinte, mostrada ao gestor.
 
 ---
 
@@ -506,7 +515,7 @@ Combinar com o pai, por escrito (uma mensagem chega): que faturas vais usar, ond
 
 **Objetivo:** pôr o sistema a funcionar ao lado do processo atual, sem o substituir, e medir.
 
-**Definição de pronto do sprint:** pelo menos uma semana de faturas novas tratadas também pelo sistema; relatório de piloto com números; decisão com o pai: continuar, ajustar ou parar.
+**Definição de pronto do sprint:** pelo menos uma semana de faturas novas tratadas também pelo sistema; relatório de piloto com números; decisão com o gestor: continuar, ajustar ou parar.
 
 ### [ ] S6.1 Caminho de integração [Obrigatório] (~3 h)
 Depende do que se confirmou na S5.3:
@@ -521,17 +530,17 @@ Registar a decisão em `docs/DECISOES.md` (sem dados da empresa).
 
 ### [ ] S6.2 Piloto em paralelo [Obrigatório] (5 dias úteis)
 - A funcionária continua o processo normal **e** passa as faturas novas pelo sistema.
-- Instância privada (segundo projeto Supabase), com contas para a funcionária e o pai.
+- Instância privada (segundo projeto Supabase), com contas para a funcionária e o gestor.
 - Todos os dias: ver os erros e as correções e ajustar a configuração (fornecedores, centros). Mudanças no prompt só com nova avaliação.
 
 ### [ ] S6.3 Relatório do piloto [Obrigatório] (~1 h)
-`privado/piloto.md`: faturas tratadas; tempo médio de conferência vs. tempo de lançamento medido na S5.2; erros apanhados; o que falhou; o que a funcionária e o pai acharam; recomendação.
+`privado/piloto.md`: faturas tratadas; tempo médio de conferência vs. tempo de lançamento medido na S5.2; erros apanhados; o que falhou; o que a funcionária e o gestor acharam; recomendação.
 
-### [ ] S6.4 Decisão com o pai [Obrigatório]
-Conversa curta com o relatório: produção, ajustar ou parar. Se continuar depois das férias, combinar quem dá suporte e como, estando tu em Lisboa.
+### [ ] S6.4 Decisão com o gestor [Obrigatório]
+Conversa curta com o relatório: produção, ajustar ou parar. Se continuar depois das férias, combinar quem dá suporte e como, à distância.
 
 ### [ ] S6.5 Caso de estudo anónimo [Se houver tempo]
-Uma página para o portefólio sem nomes, NIF ou valores identificáveis: problema, abordagem, números do piloto. Só com autorização do pai.
+Uma página para o portefólio sem nomes, NIF ou valores identificáveis: problema, abordagem, números do piloto. Só com autorização do gestor.
 
 ---
 
