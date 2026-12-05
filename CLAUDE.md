@@ -120,6 +120,8 @@ docs/            PLANO.md, REGRAS_AT.md, DECISOES.md, DIARIO.md, arquitetura.md
 Backend (a partir de `backend/`):
 - `uv sync`: instalar dependências
 - `uv run pytest`: testes
+- `uv run pytest -m "not lento"`: só os testes rápidos (sem gerar os ficheiros de eval)
+- `git config core.hooksPath .githooks`: uma vez por clone, ativa o hook de pre-commit (D-034)
 - `uv run ruff check . && uv run ruff format --check .`: lint
 - `uv run uvicorn agente_faturas.api.main:app --reload`: API em desenvolvimento
 - `uv run python scripts/gerar_faturas.py --seed 42 --saida ../eval/faturas`: gerar as faturas sintéticas
@@ -137,7 +139,7 @@ Base de dados:
 - Decisões com alternativas reais ficam em `docs/DECISOES.md` (contexto, opções, escolha, porquê).
 
 ## Como trabalhar comigo
-- Podes propor código no frontend e no backend, mas explica cada decisão para eu a conseguir defender numa entrevista.
+- Podes propor código no frontend e no backend, mas explica cada decisão, para eu a perceber e a conseguir defender.
 - Estou a aprender JavaScript e React: no `frontend/`, explica com mais detalhe, incluindo a sintaxe e os conceitos de React que aparecerem.
 - Quando eu escrever código, revê-o e explica os erros.
 - Respostas diretas, em português europeu. Se uma ideia minha tiver um problema, diz.

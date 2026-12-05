@@ -17,7 +17,6 @@ dependencies = [
     { name = "pypdfium2" },
     { name = "python-multipart" },
     { name = "pyyaml" },
-    { name = "qrcode" },
     { name = "reportlab" },
     { name = "supabase" },
     { name = "uvicorn", extra = ["standard"] },
@@ -27,6 +26,7 @@ dependencies = [
 [package.dev-dependencies]
 dev = [
     { name = "pytest" },
+    { name = "qrcode" },
     { name = "ruff" },
 ]
 
@@ -42,7 +42,6 @@ requires-dist = [
     { name = "pypdfium2", specifier = ">=5.15.2" },
     { name = "python-multipart", specifier = ">=0.0.34" },
     { name = "pyyaml", specifier = ">=6.0.4" },
-    { name = "qrcode", specifier = ">=8.2" },
     { name = "reportlab", specifier = ">=5.1.0" },
     { name = "supabase", specifier = ">=2.34.1" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.54.0" },
@@ -52,6 +51,7 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "pytest", specifier = ">=9.2.0" },
+    { name = "qrcode", specifier = ">=8.2" },
     { name = "ruff", specifier = ">=0.17.6" },
 ]
 

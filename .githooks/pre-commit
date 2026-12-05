@@ -1,0 +1,9 @@
+#!/bin/sh
+# Corre antes de cada commit: lint e testes rápidos (D-034).
+# Numa emergência, salta-se com: git commit --no-verify
+set -e
+cd "$(git rev-parse --show-toplevel)/backend"
+echo "pre-commit: ruff check, ruff format --check e testes rápidos"
+uv run ruff check .
+uv run ruff format --check .
+uv run pytest -q -m "not lento"

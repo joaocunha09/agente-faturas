@@ -254,3 +254,24 @@ Contexto: o plano previa, quando a leitura direta falha, passar a imagem a preto
 Opções: A) a receita do plano; B) uma lista de variantes, cada uma justificada por um caso medido: direto, depois ampliar 2× (interpolação cúbica) e só então o limiar adaptativo, e por fim CLAHE (contraste local).
 Escolha: B.
 Porquê: a receita do plano não leu nenhum dos casos e, com pouco contraste, estragou uma leitura que funcionava. A ordem importa: ampliar antes do limiar lê uma fotografia a 40 % da resolução; o limiar antes da ampliação não. O CLAHE lê uma fotografia com 8 % do contraste, que mais nada lê. Uma variante "só ampliar" foi retirada, porque a seguinte resolve tudo o que ela resolvia. Cada variante tem um teste que confirma primeiro que a leitura direta falha. Nenhuma variante lê os PDF sem QR nem as fotografias desfocadas do `eval/`.
+
+## D-034: hook de pre-commit guardado no repositório
+Data: 2026-12-05
+Contexto: dois commits do Sprint 1 (S1.8, parte 2, e S1.9) chegaram ao ramo sem o lint limpo, e só se deu por isso na revisão do sprint.
+Opções: A) correr os comandos à mão antes de cada commit; B) um hook local em `.git/hooks`, que não vai para o repositório; C) a ferramenta `pre-commit`, com a sua própria configuração; D) um hook em `.githooks/`, guardado no repositório e ativado com `git config core.hooksPath .githooks`.
+Escolha: D.
+Porquê: A já falhou duas vezes. B perde-se ao clonar o repositório. C é a solução habitual em equipas, mas acrescenta uma ferramenta só para correr três comandos. D fica no repositório, é um script de poucas linhas e só precisa de um comando por clone (está no `CLAUDE.md`). Corre o `ruff` e os testes rápidos (cerca de 6 s); os lentos, que geram os ficheiros de `eval/`, ficam de fora com a marca `lento`. Limitação: verifica os ficheiros como estão na pasta, e não só o que está no stage. Numa emergência, salta-se com `--no-verify`.
+
+## D-035: o ramo de cada sprint apaga-se depois do merge
+Data: 2026-12-05
+Contexto: a D-007 dá o mesmo nome ao ramo e à tag de cada sprint (`sprint-1`). Com os dois a existir, o Git avisa que o nome é ambíguo, e os comandos escolhem cada um uma coisa: o `git log sprint-1` usa a tag e o `git checkout sprint-1` usa o ramo.
+Opções: A) dar outro nome às tags (por exemplo, `sprint-1-fim`); B) apagar o ramo do sprint depois do merge para o `main`.
+Escolha: B.
+Porquê: depois do merge, o ramo já não tem nada que o `main` não tenha, e a tag marca exatamente o fim do sprint. Os nomes da D-007 mantêm-se, e o histórico de cada sprint continua visível no `main` (o merge é feito com `--no-ff`).
+
+## D-036: reescrever o histórico para retirar referências alheias ao projeto
+Data: 2026-12-05
+Contexto: o `PLANO.md` tinha, desde o primeiro commit, uma secção que não pertencia ao projeto, com referências a entidades externas. Retirá-la do ficheiro não a tira dos commits antigos, que estão no GitHub.
+Opções: A) retirá-la só do ficheiro; B) reescrever o histórico com o `git filter-repo` e fazer um force push.
+Escolha: B, antes do merge para o `main` e da primeira tag.
+Porquê: o repositório é a montra do projeto, e qualquer pessoa pode abrir as versões antigas de um ficheiro. A reescrita muda o identificador de todos os commits, o que obrigaria a avisar quem tivesse clonado o repositório; como sou o único a usá-lo e ainda não há tags, este é o momento mais barato. O resultado foi verificado num ensaio: as mensagens, os autores, as datas e todos os outros ficheiros ficaram iguais em todos os commits. Limitação: o GitHub pode manter os commits antigos acessíveis por link direto durante algum tempo.

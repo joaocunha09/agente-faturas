@@ -23,7 +23,7 @@ Vamos trabalhar na tarefa S?.? (<título>).
 1. Resume em poucas linhas o que a tarefa pede e o critério "Pronto quando".
 2. Propõe o plano: ficheiros a criar ou alterar, testes a escrever, decisões em aberto. Espera pela minha aprovação.
 3. Implementa. Corre os testes e o lint e mostra-me o resultado.
-4. Explica as decisões que tomaste, para eu as conseguir defender numa entrevista.
+4. Explica as decisões que tomaste, para eu as perceber e as conseguir defender.
 5. No fim: commit "S?.?: <título>", marca a caixa no PLANO.md e regista em docs/DECISOES.md as decisões com alternativas reais.
 ```
 
@@ -45,8 +45,8 @@ Lê o CLAUDE.md e o docs/PLANO.md. Estamos no fim do Sprint ?.
 | --- | --- |
 | Cerca de 10 h por semana no projeto (2 h por dia útil) | Os sprints esticam; a ordem das tarefas mantém-se |
 | Plano de JavaScript em paralelo, 45 min/dia, à parte deste projeto | O frontend (S3) fica mais dependente do Claude Code |
-| Férias em casa dos pais a partir de ~21 de dezembro, cerca de 2 semanas | Os Sprints 5 e 6 mudam de datas, não de conteúdo |
-| O pai autoriza o uso de faturas reais, só em ambiente privado | Os Sprints 5 e 6 ficam pela medição e pelo diagnóstico |
+| Cerca de 2 semanas de férias a partir de ~21 de dezembro, junto da empresa | Os Sprints 5 e 6 mudam de datas, não de conteúdo |
+| O gestor autoriza o uso de faturas reais, só em ambiente privado | Os Sprints 5 e 6 ficam pela medição e pelo diagnóstico |
 | Época de exames em janeiro | Depois do Sprint 6 o projeto para até ao fim dos exames |
 
 Tarefas marcadas **[Obrigatório]** fazem parte do entregável do sprint. As marcadas **[Se houver tempo]** podem passar para o backlog sem estragar nada.
@@ -63,6 +63,8 @@ Tarefas marcadas **[Obrigatório]** fazem parte do entregável do sprint. As mar
 | 4 | 14–20 dez | Aprovação, e-Fatura, deploy | Link público a funcionar no telemóvel, README com números, vídeo de 2 min |
 | 5 | férias, semana 1 | Diagnóstico na empresa real | Tempo e volume medidos; amostra real; decisão sobre a integração |
 | 6 | férias, semana 2 | Integração e piloto | Piloto em paralelo com o processo atual; relatório com números |
+
+Datas revistas na revisão do Sprint 1 (5 dez): o Sprint 1 acabou com uma semana de atraso, e os seguintes foram empurrados uma semana, sem mudar a ordem. Reavaliar no fim do Sprint 3: se o atraso continuar, o Sprint 4 encolhe para garantir os Sprints 5 e 6 nas férias.
 
 ---
 
@@ -476,7 +478,7 @@ A exportação existe: "Obter dados para Excel" em Adquirente > Consultar Fatura
 Tudo o que for da empresa real fica em `privado/`, `dados_reais/` e `config/empresa_real/`, fora do Git. Usar um **segundo projeto Supabase**, privado e na UE, só para estes dados. Nada da empresa real vai para o deploy público.
 
 ### [ ] S5.1 Autorização [Obrigatório] (antes de ir)
-Combinar com o pai, por escrito (uma mensagem chega): que faturas vais usar, onde ficam guardadas, quem as vê, que vão ser enviadas à API da Anthropic para leitura quando não tiverem QR, e quando são apagadas. Ler antes a política de dados da API da Anthropic, para lhe saberes responder.
+Combinar com o gestor, por escrito (uma mensagem chega): que faturas vais usar, onde ficam guardadas, quem as vê, que vão ser enviadas à API da Anthropic para leitura quando não tiverem QR, e quando são apagadas. Ler antes a política de dados da API da Anthropic, para lhe saberes responder.
 
 ### [ ] S5.2 Observar e medir o processo atual [Obrigatório] (~2 h na empresa)
 - Sentar ao lado da funcionária enquanto lança 10 a 20 faturas e cronometrar cada uma, desde que pega na fatura até a dar por lançada.
@@ -491,7 +493,7 @@ Combinar com o pai, por escrito (uma mensagem chega): que faturas vais usar, ond
 - Atualizar `docs/REGRAS_AT.md` (secções 5 e 9) com o que ficou confirmado, sem dados da empresa.
 
 ### [ ] S5.4 Configuração e amostra real [Obrigatório] (~2 h)
-- Com o pai: centros de custo reais (por obra, por cliente ou por tipo de despesa) e os 15–20 fornecedores mais frequentes → `config/empresa_real/`.
+- Com o gestor: centros de custo reais (por obra, por cliente ou por tipo de despesa) e os 15–20 fornecedores mais frequentes → `config/empresa_real/`.
 - Recolher 30 a 50 faturas reais variadas (papel fotografado, email, com e sem QR) → `dados_reais/`.
 - Construir o gabarito destas faturas com a funcionária (os valores certos, tal como os lança).
 
@@ -503,9 +505,9 @@ Combinar com o pai, por escrito (uma mensagem chega): que faturas vais usar, ond
 - Horas poupadas por mês = volume mensal × (segundos atuais − segundos estimados com o sistema) / 3600. Estimar os segundos com o sistema a partir de `segundos_em_conferencia` medidos por ti a conferir a amostra real.
 - Somar o que não é tempo: duplicados ou erros encontrados na amostra, faturas em falta face ao e-Fatura.
 - Escolher o caminho de integração (ver S6.1) e escrever a decisão em `privado/diagnostico.md`.
-- Mostrar os números ao pai antes do Sprint 6.
+- Mostrar os números ao gestor antes do Sprint 6.
 
-**Demo de fim de sprint:** uma página com o processo atual, os números e a proposta para a semana seguinte, mostrada ao pai.
+**Demo de fim de sprint:** uma página com o processo atual, os números e a proposta para a semana seguinte, mostrada ao gestor.
 
 ---
 
@@ -513,7 +515,7 @@ Combinar com o pai, por escrito (uma mensagem chega): que faturas vais usar, ond
 
 **Objetivo:** pôr o sistema a funcionar ao lado do processo atual, sem o substituir, e medir.
 
-**Definição de pronto do sprint:** pelo menos uma semana de faturas novas tratadas também pelo sistema; relatório de piloto com números; decisão com o pai: continuar, ajustar ou parar.
+**Definição de pronto do sprint:** pelo menos uma semana de faturas novas tratadas também pelo sistema; relatório de piloto com números; decisão com o gestor: continuar, ajustar ou parar.
 
 ### [ ] S6.1 Caminho de integração [Obrigatório] (~3 h)
 Depende do que se confirmou na S5.3:
@@ -528,17 +530,17 @@ Registar a decisão em `docs/DECISOES.md` (sem dados da empresa).
 
 ### [ ] S6.2 Piloto em paralelo [Obrigatório] (5 dias úteis)
 - A funcionária continua o processo normal **e** passa as faturas novas pelo sistema.
-- Instância privada (segundo projeto Supabase), com contas para a funcionária e o pai.
+- Instância privada (segundo projeto Supabase), com contas para a funcionária e o gestor.
 - Todos os dias: ver os erros e as correções e ajustar a configuração (fornecedores, centros). Mudanças no prompt só com nova avaliação.
 
 ### [ ] S6.3 Relatório do piloto [Obrigatório] (~1 h)
-`privado/piloto.md`: faturas tratadas; tempo médio de conferência vs. tempo de lançamento medido na S5.2; erros apanhados; o que falhou; o que a funcionária e o pai acharam; recomendação.
+`privado/piloto.md`: faturas tratadas; tempo médio de conferência vs. tempo de lançamento medido na S5.2; erros apanhados; o que falhou; o que a funcionária e o gestor acharam; recomendação.
 
-### [ ] S6.4 Decisão com o pai [Obrigatório]
-Conversa curta com o relatório: produção, ajustar ou parar. Se continuar depois das férias, combinar quem dá suporte e como, estando tu em Lisboa.
+### [ ] S6.4 Decisão com o gestor [Obrigatório]
+Conversa curta com o relatório: produção, ajustar ou parar. Se continuar depois das férias, combinar quem dá suporte e como, à distância.
 
 ### [ ] S6.5 Caso de estudo anónimo [Se houver tempo]
-Uma página para o portefólio sem nomes, NIF ou valores identificáveis: problema, abordagem, números do piloto. Só com autorização do pai.
+Uma página para o portefólio sem nomes, NIF ou valores identificáveis: problema, abordagem, números do piloto. Só com autorização do gestor.
 
 ---
 
