@@ -15,9 +15,8 @@ from PIL import Image, ImageOps
 
 from agente_faturas.nucleo.qr import parece_qr_fatura
 
-
 DPI = 200
-_ESCALA = DPI / 72 # o PDF mede em pontos, 72 por polegada
+_ESCALA = DPI / 72  # o PDF mede em pontos, 72 por polegada
 _JPEG = b"\xff\xd8\xff"
 _PNG = b"\x89PNG\r\n\x1a\n"
 

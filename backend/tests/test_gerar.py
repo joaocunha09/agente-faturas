@@ -116,6 +116,7 @@ def test_foto_desfocada_nao_tem_qr_legivel(pasta, gabarito):
         jpeg = (pasta / "faturas" / entrada.ficheiro).read_bytes()
         assert not any(parece_qr_fatura(texto) for texto in ler_codigos(jpeg)), entrada.ficheiro
 
+
 def test_validacoes_sobre_o_gabarito(gabarito):
     contexto = carregar_contexto()
     for entrada in gabarito:
