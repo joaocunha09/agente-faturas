@@ -201,7 +201,7 @@ Casos especiais distribuídos por essas 40:
 
 **Pronto quando:** correr o gerador duas vezes com `--seed 42` dá ficheiros idênticos (comparar SHA-256 num teste); um teste lê o QR de cada `pdf_qr` com `interpretar_qr` e confirma os valores do gabarito; correr as validações da S1.7 sobre os dados do gabarito gera, em cada fatura, exatamente os alertas de `alertas_esperados` que dependem só da própria fatura (os de duplicados e de fornecedor novo só são testados na S2).
 
-### [ ] S1.9 Leitura de QR a partir de imagem e PDF [Se houver tempo] (~1,5 h)
+### [x] S1.9 Leitura de QR a partir de imagem e PDF [Se houver tempo] (~1,5 h)
 Adiantar a S2.2, se sobrar tempo.
 
 **Demo de fim de sprint:** mostrar `pytest` verde com o número de testes, abrir 3 faturas geradas (uma de cada tipo) e a linha correspondente no gabarito.
@@ -230,7 +230,8 @@ Também: índices em `estado`, `nif_emitente` e `(nif_emitente, numero_documento
 
 **Pronto quando:** `supabase db push` aplica a migração sem erros; um teste de integração (marcado, para não correr sempre) insere e lê uma fatura.
 
-### [ ] S2.2 Leitura de QR em imagens e PDFs [Obrigatório] (~2 h)
+### [x] S2.2 Leitura de QR em imagens e PDFs [Obrigatório] (~2 h)
+Feita na S1.9 (`nucleo/leitura_qr.py`). O formato vê-se pelo conteúdo e não por um argumento `tipo` (D-032); o pré-processamento mudou depois de medido (D-033).
 Ficheiro: `nucleo/leitura_qr.py`.
 - `paginas_para_imagens(bytes, tipo) -> list[Image]`: PDF com `pypdfium2` a ~200 dpi; imagem com Pillow (corrigir a orientação EXIF).
 - `ler_qr(imagens) -> str | None`: ordem das páginas: primeira, última, as restantes. Para cada página: `zxing-cpp` direto; se falhar, pré-processamento com OpenCV (escala de cinzentos, limiar adaptativo, ampliação 2×) e nova tentativa. Ficar com o primeiro texto em que `parece_qr_fatura` é verdadeiro.

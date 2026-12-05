@@ -239,3 +239,18 @@ Contexto: cada `foto_qr` tem de ter um QR legível e cada `foto_desfocada` não.
 Opções: A) parâmetros fixos, confiando que resultam; B) o gerador lê cada fotografia com o zxing e tenta níveis por uma ordem fixa: cada vez menos distorção até o QR se ler (`foto_qr`), cada vez mais desfocagem até deixar de se ler (`foto_desfocada`). Se nenhum nível servir, dá erro.
 Escolha: B.
 Porquê: com A, uma `foto_qr` ilegível estragaria a avaliação da S3 sem ninguém dar por isso, e o sistema seria penalizado por um ficheiro que não cumpre a sua categoria. Com B, a categoria de cada ficheiro é garantida, e o resultado continua reprodutível, porque as tentativas seguem uma ordem fixa com a mesma semente. A `foto_desfocada` usa o menor nível que chega, para o texto continuar legível pelo LLM. Custo: gerar os 40 ficheiros demora cerca de 10 s.
+
+
+## D-032: o formato do ficheiro vê-se pelo conteúdo
+Data: 2026-12-04
+Contexto: `paginas_para_imagens` tem de saber se recebeu um PDF ou uma imagem. O plano previa um argumento `tipo` (o tipo MIME declarado).
+Opções: A) usar o tipo declarado por quem envia; B) olhar para os primeiros bytes (`%PDF-`, `FF D8 FF`, `89 PNG`).
+Escolha: B. Outro formato qualquer dá `FormatoNaoSuportado`.
+Porquê: o tipo declarado pode estar errado (um anexo `.pdf` que é uma fotografia, um tipo MIME genérico); o conteúdo não. É também um argumento a menos para se enganar. A API (S2.9) continua a validar o tipo no upload, para recusar cedo o que não é fatura.
+
+## D-033: o pré-processamento do QR é escolhido com dados
+Data: 2026-12-04
+Contexto: o plano previa, quando a leitura direta falha, passar a imagem a preto e branco (limiar adaptativo) e ampliá-la 2×. Medi essa receita em fotografias estragadas de propósito (menos resolução, menos contraste).
+Opções: A) a receita do plano; B) uma lista de variantes, cada uma justificada por um caso medido: direto, depois ampliar 2× (interpolação cúbica) e só então o limiar adaptativo, e por fim CLAHE (contraste local).
+Escolha: B.
+Porquê: a receita do plano não leu nenhum dos casos e, com pouco contraste, estragou uma leitura que funcionava. A ordem importa: ampliar antes do limiar lê uma fotografia a 40 % da resolução; o limiar antes da ampliação não. O CLAHE lê uma fotografia com 8 % do contraste, que mais nada lê. Uma variante "só ampliar" foi retirada, porque a seguinte resolve tudo o que ela resolvia. Cada variante tem um teste que confirma primeiro que a leitura direta falha. Nenhuma variante lê os PDF sem QR nem as fotografias desfocadas do `eval/`.
