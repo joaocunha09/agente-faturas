@@ -1,4 +1,4 @@
-"""Escreve os documentos da avaliação e o gabarito (PLANO.md, S1.8)."""
+"""Escreve os documentos da avaliação e o gabarito (S1.8)."""
 
 from pathlib import Path
 

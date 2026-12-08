@@ -1,5 +1,5 @@
 #!/bin/sh
-# Corre antes de cada commit: lint e testes rápidos (D-034).
+# Corre antes de cada commit: lint e testes rápidos.
 # Numa emergência, salta-se com: git commit --no-verify
 set -e
 cd "$(git rev-parse --show-toplevel)/backend"

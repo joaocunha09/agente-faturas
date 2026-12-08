@@ -35,7 +35,7 @@ def periodo(desde: date, reduzida=6, intermedia=13, normal=23, **outros) -> dict
 @pytest.mark.parametrize(
     "espaco, escalao, data, esperada",
     [
-        # Os casos do "Pronto quando" do PLANO.md
+        # Os casos pedidos na S1.6
         (EspacoFiscal.PT_AC, Escalao.NORMAL, date(2019, 12, 31), 18),
         (EspacoFiscal.PT_AC, Escalao.NORMAL, date(2026, 11, 23), 16),
         (EspacoFiscal.PT_MA, Escalao.REDUZIDA, date(2024, 9, 30), 5),
@@ -131,7 +131,7 @@ def test_no_do_yaml_e_recusado():
 
 
 def test_ate_nao_e_aceite():
-    # Os períodos só têm `desde` (D-017); um `ate` escrito por engano é recusado
+    # Os períodos só têm `desde`; um `ate` escrito por engano é recusado
     with pytest.raises(ValidationError, match="ate"):
         TabelaIVA(periodos={"PT": [periodo(date(2020, 1, 1), ate=date(2020, 12, 31))]})
 

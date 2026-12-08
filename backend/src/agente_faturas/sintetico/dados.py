@@ -1,7 +1,7 @@
-"""Os dados das faturas sintéticas e o gabarito (PLANO.md, S1.8).
+"""Os dados das faturas sintéticas e o gabarito (S1.8).
 
 Os casos especiais seguem um roteiro fixo (ROTEIRO). Os alertas esperados saem desse roteiro
-e não das validações (D-026): assim, o gerador e as validações verificam-se um ao outro.
+e não das validações: assim, o gerador e as validações verificam-se um ao outro.
 Os escalões de IVA dos produtos são plausíveis, mas não são uma regra fiscal.
 """
 
@@ -35,7 +35,7 @@ class Categoria(StrEnum):
 
 
 class Caso(StrEnum):
-    """O que cada documento tem de especial (PLANO.md, S1.8, casos especiais)."""
+    """O que cada documento tem de especial (S1.8)."""
 
     NORMAL = "normal"
     FS = "fatura_simplificada"

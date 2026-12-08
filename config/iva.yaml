@@ -1,5 +1,5 @@
 # Taxas de IVA (%) por espaço fiscal, com períodos de vigência.
-# Tabela e fontes: docs/REGRAS_AT.md, secção 4. Decisões: D-017 e D-018.
+# Tabela e fontes: docs/REGRAS_AT.md, secção 4.
 #
 # Cada período vale desde `desde` até ao dia anterior ao `desde` do período seguinte.
 # Não há `ate`: assim, os períodos não se podem sobrepor nem deixar buracos.

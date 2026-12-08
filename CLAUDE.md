@@ -6,7 +6,7 @@ Ler faturas de fornecedores (PDF, foto de papel ou anexo de email), extrair os c
 - **Fase 1 (portefólio):** demo pública com faturas falsas de um hotel fictício na Terceira (Açores).
 - **Fase 2 (empresa real):** aplicar a uma PME que usa o ERP Primavera v10 instalado no escritório. O destino dos dados tem de ser trocável sem mexer no resto.
 
-O plano de trabalho está em `docs/PLANO.md`. As regras fiscais, com fontes, estão em `docs/REGRAS_AT.md`. As decisões técnicas ficam em `docs/DECISOES.md`.
+As regras fiscais, com fontes, estão em `docs/REGRAS_AT.md`.
 
 ## Processo que o sistema segue (não alterar sem razão)
 É o processo real da empresa da fase 2:
@@ -113,7 +113,7 @@ frontend/        Next.js
 config/          yaml de configuração
 eval/            faturas/ (sintéticas), gabarito.jsonl, efatura_*.csv, resultados/, historico.md
 supabase/        migrations/*.sql
-docs/            PLANO.md, REGRAS_AT.md, DECISOES.md, DIARIO.md, arquitetura.md
+docs/            REGRAS_AT.md, arquitetura.md
 ```
 
 ## Comandos
@@ -121,7 +121,7 @@ Backend (a partir de `backend/`):
 - `uv sync`: instalar dependências
 - `uv run pytest`: testes
 - `uv run pytest -m "not lento"`: só os testes rápidos (sem gerar os ficheiros de eval)
-- `git config core.hooksPath .githooks`: uma vez por clone, ativa o hook de pre-commit (D-034)
+- `git config core.hooksPath .githooks`: uma vez por clone, ativa o hook de pre-commit
 - `uv run ruff check . && uv run ruff format --check .`: lint
 - `uv run uvicorn agente_faturas.api.main:app --reload`: API em desenvolvimento
 - `uv run python scripts/gerar_faturas.py --seed 42 --saida ../eval/faturas`: gerar as faturas sintéticas
@@ -134,6 +134,5 @@ Base de dados:
 - `supabase db push`: aplicar as migrações ao projeto ligado
 
 ## Fluxo de trabalho
-- Trabalhar por tarefas de `docs/PLANO.md`, uma de cada vez. No início de cada tarefa, propor o plano antes de escrever código.
-- No fim de cada tarefa: testes a passar, lint limpo, commit com a referência da tarefa (ex.: `S1.4: validador de NIF`), caixa marcada no plano.
-- Decisões com alternativas reais ficam em `docs/DECISOES.md` (contexto, opções, escolha, porquê).
+- Trabalhar por tarefas, uma de cada vez. No início de cada tarefa, propor o plano antes de escrever código.
+- No fim de cada tarefa: testes a passar, lint limpo, commit com a referência da tarefa (ex.: `S1.4: validador de NIF`).

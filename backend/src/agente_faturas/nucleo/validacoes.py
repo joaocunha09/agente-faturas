@@ -1,10 +1,10 @@
 """Validações de uma fatura: as regras fixas que geram alertas (CLAUDE.md, secção Alertas).
 
-Não rejeitam a fatura (D-011): assinalam o problema para a funcionária o ver.
+Não rejeitam a fatura: assinalam o problema para a funcionária o ver.
 Só tratam os alertas que dependem da própria fatura; os duplicados, o fornecedor novo,
 o e-Fatura e os valores anormais precisam de outros dados e ficam noutros módulos.
 
-Regra geral: sem os dados de que precisa, uma regra não corre (D-023). As exceções são os
+Regra geral: sem os dados de que precisa, uma regra não corre. As exceções são os
 casos em que a falta é o próprio problema: o NIF do adquirente, o ATCUD e o IVA sem data.
 """
 
@@ -27,7 +27,7 @@ _ZERO = Decimal("0")
 def validar(dados: DadosFatura, contexto: Contexto, hoje: date) -> list[Alerta]:
     """Os alertas que dependem só da própria fatura, sempre pela mesma ordem.
 
-    `hoje` vem de fora (D-019): o núcleo não lê o relógio, e os testes escolhem o dia.
+    `hoje` vem de fora: o núcleo não lê o relógio, e os testes escolhem o dia.
     """
     return [
         *_nif_emitente(dados),

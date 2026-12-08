@@ -73,7 +73,7 @@ def test_fatura_correta_nao_tem_alertas(contexto):
 
 
 def test_exemplo_oficial_da_at_nao_tem_alertas():
-    # "Pronto quando" do PLANO.md: com a empresa = 999999990 e as taxas de 2019
+    # Critério da S1.7: com a empresa = 999999990 e as taxas de 2019
     contexto_at = Contexto(nif_empresa="999999990", tabela_iva=carregar_tabela_iva())
     assert validar(interpretar_qr(EXEMPLO_AT), contexto_at, HOJE) == []
 

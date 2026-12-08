@@ -171,7 +171,7 @@ def test_iva_arredondado_por_linha_fica_dentro_da_tolerancia(faturas, contexto):
         for linha in fatura.linhas_iva
     ]
     assert max(diferencas) <= contexto.tolerancia_iva
-    # O arredondamento por linha deixa diferenças de cêntimos, como nas faturas reais (D-030)
+    # O arredondamento por linha deixa diferenças de cêntimos, como nas faturas reais
     assert max(diferencas) >= 0.01
 
 

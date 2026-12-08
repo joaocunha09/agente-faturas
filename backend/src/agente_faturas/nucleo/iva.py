@@ -1,7 +1,7 @@
 """Taxas de IVA por espaço fiscal, escalão e data (docs/REGRAS_AT.md, secção 4).
 
 A tabela vem de config/iva.yaml e é lida em agente_faturas/configuracao.py.
-Este módulo só a valida e a consulta; não lê ficheiros (núcleo puro, D-002 e D-016).
+Este módulo só a valida e a consulta; não lê ficheiros (núcleo puro).
 """
 
 from datetime import date
@@ -22,7 +22,7 @@ class SemTaxaIVA(LookupError):
 
 
 class PeriodoIVA(Modelo):
-    """Taxas em vigor desde `desde` até ao dia anterior ao período seguinte (D-017)."""
+    """Taxas em vigor desde `desde` até ao dia anterior ao período seguinte."""
 
     desde: date
     reduzida: Taxa

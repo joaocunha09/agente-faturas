@@ -37,7 +37,7 @@ def test_base_e_iva_em_texto_passam_a_decimal():
 
 
 def test_decimal_soma_sem_erros_de_centimos():
-    # Com float, 0.1 + 0.2 daria 0.30000000000000004 (D-004)
+    # Com float, 0.1 + 0.2 daria 0.30000000000000004
     a = DadosFatura(total="0.10").total
     b = DadosFatura(total="0.20").total
     assert a + b == Decimal("0.30")

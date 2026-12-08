@@ -3,7 +3,7 @@
 A página passa a imagem com o pypdfium2 (o mesmo caminho que o pipeline vai usar), e o
 OpenCV aplica perspetiva, rotação, sombra, desfocagem, ruído e compressão JPEG.
 O gerador lê cada fotografia com o zxing: uma foto_qr tem de se ler, uma foto_desfocada
-não (D-031). Tudo depende só da semente, por isso a mesma semente dá os mesmos bytes.
+não. Tudo depende só da semente, por isso a mesma semente dá os mesmos bytes.
 """
 
 import cv2

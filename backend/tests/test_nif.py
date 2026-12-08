@@ -42,7 +42,7 @@ def test_nif_invalido(nif):
 
 
 def test_so_verifica_o_digito_de_controlo():
-    # Limitação conhecida (D-013): sem regras para o primeiro dígito, 000000000 passa.
+    # Limitação conhecida: sem regras para o primeiro dígito, 000000000 passa.
     assert nif_valido("000000000")
 
 

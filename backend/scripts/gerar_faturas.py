@@ -1,4 +1,4 @@
-"""Gera as faturas sintéticas e o gabarito da avaliação (PLANO.md, S1.8).
+"""Gera as faturas sintéticas e o gabarito da avaliação (S1.8).
 
 Uso, a partir de backend/:
     uv run python scripts/gerar_faturas.py --seed 42 --saida ../eval/faturas

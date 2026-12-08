@@ -1,4 +1,4 @@
-"""Leitura do QR code a partir de PDF e de imagens (PLANO.md, S2.2, feita na S1.9).
+"""Leitura do QR code a partir de PDF e de imagens (S1.9).
 
 `paginas_para_imagens` converte o ficheiro em imagens, uma por página, e `ler_qr` procura
 nelas o QR da AT. Interpretar o texto do QR é com nucleo/qr.py.
@@ -26,7 +26,7 @@ class FormatoNaoSuportado(ValueError):
 
 
 def paginas_para_imagens(conteudo: bytes) -> list[Image.Image]:
-    """Uma imagem RGB por página. O formato vê-se pelos primeiros bytes, não pelo nome (D-032)."""
+    """Uma imagem RGB por página. O formato vê-se pelos primeiros bytes, não pelo nome."""
     if conteudo.startswith(b"%PDF-"):
         documento = pdfium.PdfDocument(conteudo)
         return [pagina.render(scale=_ESCALA).to_pil().convert("RGB") for pagina in documento]
@@ -70,7 +70,7 @@ def _contraste_local(cinza: np.ndarray) -> np.ndarray:
     return cv2.createCLAHE(clipLimit=3.0, tileGridSize=(8, 8)).apply(cinza)
 
 
-# Pela ordem: a primeira que encontrar o QR da AT fica. Cada uma resolve um caso testado (D-033)
+# Pela ordem: a primeira que encontrar o QR da AT fica. Cada uma resolve um caso testado
 VARIANTES: tuple[Callable[[np.ndarray], np.ndarray], ...] = (
     _sem_alteracao,
     _ampliar_e_limiar,

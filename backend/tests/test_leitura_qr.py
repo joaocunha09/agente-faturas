@@ -93,7 +93,7 @@ def test_pelo_menos_9_de_10_foto_qr_lidos(gabarito):
 
 @pytest.mark.parametrize("categoria", [Categoria.PDF_SEM_QR, Categoria.FOTO_DESFOCADA])
 def test_sem_qr_legivel(gabarito, categoria):
-    # As desfocadas "podem falhar" (PLANO.md); hoje falham todas. Se um dia o leitor as ler,
+    # As desfocadas podem falhar; hoje falham todas. Se um dia o leitor as ler,
     # este teste obriga a decidir se a categoria ainda faz sentido.
     for entrada in (e for e in gabarito if e.categoria is categoria):
         assert ler_ficheiro(entrada.ficheiro) is None, entrada.ficheiro

@@ -57,7 +57,7 @@ def euros(valor: Decimal) -> str:
 def desenhar_pdf(fatura: FaturaSintetica) -> bytes:
     """O PDF de uma página da fatura, sempre com os mesmos bytes para os mesmos dados."""
     buffer = BytesIO()
-    # invariant: sem a data de criação nem um identificador aleatório (D-029)
+    # invariant: sem a data de criação nem um identificador aleatório
     canvas = Canvas(buffer, pagesize=A4, invariant=True)
     if fatura.layout == LAYOUT_MANUAL:
         _desenhar(canvas, fatura, ESTILO_MANUAL, com_qr=False)

@@ -1,6 +1,6 @@
-"""Onde está a configuração e como se lê (CONFIG_DIR, D-015).
+"""Onde está a configuração e como se lê (CONFIG_DIR).
 
-Fica fora do núcleo: quem chama o núcleo lê os ficheiros e passa-lhe o resultado (D-016).
+Fica fora do núcleo: quem chama o núcleo lê os ficheiros e passa-lhe o resultado.
 """
 
 import os

@@ -75,7 +75,7 @@ class CodigoAlerta(StrEnum):
     VALOR_ANORMAL = "VALOR_ANORMAL"
 
 
-# A severidade de cada código, igual à tabela do CLAUDE.md. Cada código tem uma só (D-020).
+# A severidade de cada código, igual à tabela do CLAUDE.md. Cada código tem uma só.
 SEVERIDADE: dict[CodigoAlerta, Severidade] = {
     CodigoAlerta.DUPLICADO: Severidade.BLOQUEANTE,
     CodigoAlerta.NIF_ADQUIRENTE_DIFERENTE: Severidade.BLOQUEANTE,
@@ -193,7 +193,7 @@ class DadosFatura(Modelo):
 
 
 class Alerta(Modelo):
-    """Um problema detetado numa fatura. Os alertas não são estados (D-003).
+    """Um problema detetado numa fatura. Os alertas não são estados.
 
     A severidade é sempre a do código (SEVERIDADE). Criar com Alerta.novo(codigo, mensagem).
     """
